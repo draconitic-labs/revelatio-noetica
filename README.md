@@ -2,112 +2,59 @@
 
 *A Living Atlas of Mathematics and Natural Philosophy*
 
-A GPU-first desktop atlas of advanced mathematics and theoretical physics, built
-with technical honesty: a native Rust + wgpu renderer, 23 chambers holding 114 live
-views, and exact mathematics wherever exact mathematics is possible.
+Drag a charge and watch the field lines move. Strike a membrane, then compare its displacement and energy on the same clock. Revelatio Noetica is a desktop atlas of mathematics and theoretical physics with [114 interactive views in 23 chambers](#the-23-chambers-and-114-views).
 
-Not a graphing calculator. Not an animation toy. Every view says what it computes
-and how it approximates.
+Each view shows how it computes the picture, which approximations it makes and which parameters you can change.
 
 ![The Field Forge at 1600×900, running at 238 fps on an RTX 4060](docs/screenshot.png)
 
 ## Download
 
-Prebuilt archives for 64-bit Linux and Windows are on the
-[Releases page](https://github.com/draconitic-labs/revelatio-noetica/releases). The
-binary holds everything it needs, so it runs from wherever you extract it.
+Choose a 64-bit archive from [GitHub Releases](https://github.com/draconitic-labs/revelatio-noetica/releases). The binary includes the atlas content and fonts.
 
-- **Linux**: extract `revelatio-noetica-<version>-x86_64-linux.tar.gz` and run
-  `./revelatio` in the folder it creates. It needs a Vulkan driver and glibc 2.35 or
-  newer (Ubuntu 22.04, Fedora 36, Debian 12 and later). To add it to your application
-  menu, run `./install-desktop.sh` from the same folder: it copies the binary, icon,
-  and menu entry under `~/.local` without building anything, and
-  `./install-desktop.sh --uninstall` removes them.
-- **Windows**: extract `revelatio-noetica-<version>-x86_64-windows.zip` and run
-  `revelatio.exe`.
+**Linux** needs a Vulkan driver and glibc 2.35 or newer (Ubuntu 22.04, Fedora 36, Debian 12 or later). Extract `revelatio-noetica-<version>-x86_64-linux.tar.gz` and run `./revelatio` in the extracted folder. For a menu entry, run `./install-desktop.sh` there. It copies the binary, icon and entry under `~/.local`. Use `./install-desktop.sh --uninstall` to remove them.
 
-## Build and run on Linux
-
-You need [Rust](https://rustup.rs), a Vulkan driver, and the usual windowing headers.
-
-```sh
-# Fedora
-sudo dnf install vulkan-loader-devel libxkbcommon-devel wayland-devel \
-    libX11-devel libXcursor-devel libXi-devel libXrandr-devel
-
-# Debian, Ubuntu
-sudo apt install libvulkan-dev libxkbcommon-dev libwayland-dev \
-    libx11-dev libxcursor-dev libxi-dev libxrandr-dev
-
-cargo build --release
-./target/release/revelatio
-```
-
-To add it to your application menu, run `scripts/install-desktop.sh`. It builds in
-release mode and installs the binary, icon, and menu entry under `~/.local`, and
-registers `revelatio:` scene links. It will not overwrite an existing
-`~/.local/bin/revelatio` it did not install. `scripts/install-desktop.sh --uninstall`
-removes only what the install recorded, and only if unchanged. It rebuilds the shared
-desktop caches and keeps any that still list other apps, and it leaves your session and
-exports alone.
-
-The project was first built on Windows, and `cargo build --release` still builds it
-there: the release workflow makes the Windows zip that way. The tests run on Linux.
+**Windows** users can extract `revelatio-noetica-<version>-x86_64-windows.zip` and run `revelatio.exe`.
 
 ## Finding your way around
 
-The window is one black field, with the visual as the largest thing in it.
+Press `Ctrl K` and search for `hands-on`. Choose a view with a hand icon. The instructions beneath the canvas describe the gesture. The right panel explains what to look for and lets you change the parameters. Drag its edge to resize it.
 
-- **Above the visual**: the view's name, the chamber it belongs to, and one line on
-  what it shows, with search, the map, compare, save, and export to the right.
-- **Below the visual**: how to work it, the honest label of how it is computed, the
-  time line, and a filmstrip of every view in the chamber as small live renders.
-- **Right panel**: what you are seeing and how to read it, a suggestion to try, the
-  parameters that change this view, and where to go next. Formulas and live values
-  and the chamber's background follow. Drag its edge to resize it.
-- **Left**: the atlas, by shelf. Folded, it is a rail of one lit point per chamber:
-  filled once visited, ringed until then.
+The filmstrip below the timeline previews the other views in the chamber. The left rail shows a point for each chamber. A ring marks one you haven't visited yet.
 
 ![The map of the atlas](docs/map.png)
 
 ## Ways to explore
 
-- **Search** (`Ctrl K`): every chamber, view, preset, guided path, saved view, and
-  action, matched on names, explanations, control labels, and choices. Accents are
-  optional: `schrodinger` and `rossler` both work.
-- **Map** (`M`): the chambers as a chart, foundations on the left. Solid lines are
-  prerequisites, dashed lines parallels, each with its reason in the side panel. The
-  points around a star are its views, lit as you see them.
-- **Guided paths**: six walks across chambers, each step saying why it follows the
-  last. Start one from the map, the panel, or search; `N` and `P` step through.
-- **Compare** (`C`): any view beside any other, across chambers, on a shared clock. A
-  second view splits the stage evenly; with three or four, one is the hero. The `+` on
-  a thumbnail, or `Ctrl`-click, adds a view directly.
-- **Presets**: named settings per chamber, real ones where they exist, such as Lorenz's
-  1963 parameters or the critical Ising temperature.
-- **Randomize** (`R`) and **Reset**: new values for this view's sliders and choices.
-- **Sweep**: the wave button beside a slider runs it back and forth across its range.
-- **Direct manipulation**: views you can touch show a hand, in the filmstrip and
-  under the canvas, with the gesture spelled out. Strike the membrane, drag charges and
-  spacetime events, sculpt a matrix by its basis vectors, paint Ising spins, thread
-  solutions through a slope field, fire measurement bursts. Search for `hands-on` to list them.
-- **Saved views** (`B`) and **back and forward** (`Alt+Left`, `Alt+Right`). Your place,
-  saved views, and which views you have seen persist between runs.
-- **Scene links**: Export, then Copy link. Paste it into any window with `Ctrl V`, or
-  pass it on the command line. A scene holds the open views, cameras, time, parameters,
-  and dragged charges and events. It does not hold running simulation state, so painted
-  spins, struck waves, and threaded curves are not carried.
+| Key | What to try |
+| --- | --- |
+| `Ctrl K` | Search names, explanations, controls, presets, paths, saved views or actions. Accents are optional. Try `schrodinger` or `rossler`. |
+| `M` | Open the map. Solid lines show prerequisites, dashed lines show parallels. The panel explains each link. Points around a star light up as you visit its views. |
+| `N` / `P` | Step through one of six guided paths. Start from the map, the panel or search. |
+| `C` | Compare views on a shared clock. Use `+` on a thumbnail or `Ctrl`-click to add one. Two views split the canvas evenly. With three or four, one stays larger. |
+| `R` | Randomise the current controls. Use Reset to return to the defaults. |
+| `B` | Save the current view or remove its bookmark. |
+| `Alt+Left` / `Alt+Right` | Go back or forward. |
+| `F` | Keep only the visual and its calculation label on screen. |
+| `?` | See all shortcuts. |
 
-Press `?` in the app for every shortcut. `F` hides everything but the visual, and its
-honesty label.
+Presets include Lorenz's 1963 parameters and the critical Ising temperature. The wave button beside a slider sweeps that parameter back and forth through its range.
 
-Sessions live in `$XDG_CONFIG_HOME/revelatio-noetica/session.json`, by default under
-`~/.config`. Window exports go to `~/Pictures/Revelatio Noetica`, or to
-`$REVELATIO_EXPORT_DIR` if set.
+### Save or share a scene
+
+Choose **Export → Copy link**. Paste with `Ctrl V` in an atlas window or pass the link on the command line. It preserves the views, cameras, time, parameters and positions of dragged charges and events. Running simulation state stays behind, including painted spins, struck waves and curves traced through a slope field.
+
+The app saves your place, bookmarks and visit history in `$XDG_CONFIG_HOME/revelatio-noetica/session.json` (normally under `~/.config`). Window exports go to `~/Pictures/Revelatio Noetica` unless you set `$REVELATIO_EXPORT_DIR`.
 
 ## Command line
 
-No window is needed for any of these except the first two, which is how CI checks exports.
+Run `revelatio --list` to find chamber IDs and numbered views. For example, export the first view of the Fluxion Chamber from the extracted Linux directory.
+
+```sh
+./revelatio --export newton.fluxions --mode 0 --size 320x180 --out ci-export
+```
+
+Open `ci-export/newton_fluxions_fluent.png`. To export a sequence, use `--frames`. Only the first two commands in this reference open a window.
 
 ```
 revelatio                                               # open the atlas
@@ -118,20 +65,23 @@ revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--out dir]
 revelatio --scene <file.scene.json> [--size WxH] [--out png]
 ```
 
-On a machine without a GPU, Mesa's lavapipe works: set
-`VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json WGPU_BACKEND=vulkan`.
+Headless rendering still needs a graphics driver. On a machine without a GPU, Mesa's lavapipe can render in software. On Fedora x86_64, set the following environment variables.
 
-## Typeset mathematics
+```sh
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+export WGPU_BACKEND=vulkan
+```
 
-Formulas in the panel are genuine LaTeX. `assets/math/manifest.txt` holds the sources,
-and `tools/render_math.sh` renders them with `pdflatex` and `pdftocairo` into
-white-on-transparent PNGs and regenerates `src/mathimg_gen.rs`, which bakes them into
-the binary. Run it after editing the manifest; its header lists the packages it needs.
-`tools/render_math.ps1` is the Windows equivalent, through MiKTeX, and has not been run
-since the Linux script was added. The app uses only each image's alpha, tinted to the
-text colour. Live numeric values stay as text.
+## How to read the calculations
+
+- **Closed forms** include eigenstates, Kepler solutions, hydrogen wavefunctions, 2×2 SVD, Fourier coefficients, Lorentz geometry and field-line angles for a boosted charge.
+- **Numerical views** identify the method under the canvas. Examples include an FDTD lattice, RK4 with energy drift, quadrature step counts and the known error of the lensing integrator.
+- **Quantum views** show amplitudes, density, phase, nodes and measurement statistics.
 
 ## The 23 chambers and 114 views
+
+<details>
+<summary>Browse all views by shelf and chamber</summary>
 
 | Shelf | Chamber | Views |
 |---|---|---|
@@ -159,7 +109,34 @@ text colour. Live numeric values stay as text.
 | Chance and number | **The Ensemble Gallery** | Ising Lattice, Gas in a Box, The Drunkard's Cloud, Percolation Threshold, Conway's Colony |
 | Chance and number | **The Arithmetic Rotunda** | Ulam Spiral, Modular Strings, Zeta Walk, The Prime Staircase, Phyllotaxis, Collatz Coral, The Prime Galaxy |
 
+</details>
+
+## Build and run on Linux
+
+Install [Rust](https://rustup.rs), a Vulkan driver and the windowing headers for your distribution. Run only the package command for your system, then build from the repository root.
+
+```sh
+# Fedora
+sudo dnf install vulkan-loader-devel libxkbcommon-devel wayland-devel \
+    libX11-devel libXcursor-devel libXi-devel libXrandr-devel
+
+# Debian, Ubuntu
+sudo apt install libvulkan-dev libxkbcommon-dev libwayland-dev \
+    libx11-dev libxcursor-dev libxi-dev libxrandr-dev
+
+cargo build --release
+./target/release/revelatio
+```
+
+For a per-user install from source, run [`scripts/install-desktop.sh`](scripts/install-desktop.sh). It builds the release, registers `revelatio:` links and installs under `~/.local`. It refuses to overwrite an unrelated `~/.local/bin/revelatio`.
+
+`scripts/install-desktop.sh --uninstall` removes recorded files only if unchanged. It refreshes shared desktop caches, keeps entries for other apps and leaves sessions and exports alone.
+
+The Windows release workflow also uses `cargo build --release`. Tests run on Linux.
+
 ## Architecture
+
+Each chamber implements `ConceptModule`. It defines its controls, camera, solver, inspector, approximation labels and optional annotations. On each frame, `update` advances the solver and `render` describes the scene. The engine draws it with shared Rust and wgpu pipelines for both the canvas and exports.
 
 ```
 src/
@@ -183,34 +160,16 @@ shaders/         shared WGSL: complex arithmetic, OKLab phase wheel,
                  viridis/inferno/aurum, camera rays, grid engraving
 ```
 
-A chamber implements one trait: metadata, parameter schema, views (each with its own
-camera kind), GPU init, per-frame `update` where solvers live, per-view `render` that
-fills a scene of luminous primitives, a symbolic inspector, honest approximation
-labels, and optional canvas annotations. The engine owns the shared pipelines; modules
-describe, the engine draws. The canvas and every export render through the same path,
-so what you see is what you export.
+### Typeset mathematics
 
-`cargo test` checks the atlas against the real modules: every view has a guide, every
-link and path names real views, prerequisites run left to right on the map, every
-preset is in range. With any Vulkan driver, lavapipe included, it also renders all
-114 views and fails if a view has no `#000000` pixel, apart from three whose data
-fills the canvas. Physics tests check results against known values, such as the exact
-mean radius of hydrogen states and field lines of the Hertzian dipole.
+Edit [the LaTeX manifest](assets/math/manifest.txt), then run [`tools/render_math.sh`](tools/render_math.sh). Its header lists the required packages. The script uses `pdflatex` and `pdftocairo` to generate transparent PNGs and rebuilds `src/mathimg_gen.rs`. The app tints each image using its alpha channel. Live values remain text.
 
-## Technical honesty
+[The MiKTeX script for Windows](tools/render_math.ps1) has not been run since the Linux script was added.
 
-- Exact where possible: closed-form eigenstates, Kepler solutions, hydrogen
-  wavefunctions, 2×2 SVD, Fourier coefficients, Lorentz geometry, field-line angles of
-  the boosted charge.
-- Numerical where necessary, and labeled: each view states its method under the canvas,
-  such as the FDTD lattice, RK4 with displayed energy drift, quadrature step counts, and
-  the known error of the lensing integrator.
-- No planetary electrons. Quantum states are amplitudes: density, phase, nodes, and
-  measurement statistics.
+### Verification
+
+`cargo test` checks guides, links, paths, prerequisite order and preset ranges against the modules. With a Vulkan driver, including lavapipe, it renders all 114 views. Each must contain a `#000000` pixel except the three whose data fills the canvas. Physics checks include mean radii of hydrogen states and field lines of a Hertzian dipole.
 
 ## Fonts and licence
 
-The code is under the MIT License; see `LICENSE`. Cormorant Garamond, Inter, and Noto
-Sans Math are embedded from `assets/fonts/` under the SIL Open Font License 1.1; see
-`NOTICE` and `assets/fonts/OFL.txt`. The release archives also carry
-`THIRD-PARTY-LICENSES.html`, the licences of the Rust crates compiled into the binary.
+The code uses the [MIT licence](LICENSE). The app embeds Cormorant Garamond, Inter and Noto Sans Math under the [SIL Open Font License 1.1](assets/fonts/OFL.txt). See [NOTICE](NOTICE) for credits. Release archives include `THIRD-PARTY-LICENSES.html` for the compiled Rust crates.
