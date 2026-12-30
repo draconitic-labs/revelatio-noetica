@@ -27,12 +27,12 @@ const formulas = new Map(readFileSync(join(here, 'formulas.tsv'), 'utf8').trimEn
 }));
 
 rmSync(out, { recursive: true, force: true });
-for (const d of ['embed', 'paths', 'oembed']) mkdirSync(join(out, d), { recursive: true });
-cpSync(join(here, 'src'), out, { recursive: true });
+for (const d of ['embed', 'paths', 'oembed']) mkdirSync(join(out, d), { recursive: true, dereference: true });
+cpSync(join(here, 'src'), out, { recursive: true, dereference: true });
 mkdirSync(join(out, 'engine'));
 cpSync(join(here, 'engine/revelatio.js'), join(out, 'engine/revelatio.js'));
 writeFileSync(join(out, 'engine/revelatio.bin'), gzipSync(readFileSync(join(here, 'engine/revelatio_bg.wasm')), { level: 9 }));
-for (const d of ['fonts', 'media']) if (existsSync(join(here, d))) cpSync(join(here, d), join(out, d), { recursive: true });
+for (const d of ['fonts', 'media']) if (existsSync(join(here, d))) cpSync(join(here, d), join(out, d), { recursive: true, dereference: true });
 
 const digest = createHash('sha256');
 for (const f of [...readdirSync(join(here, 'src')).sort().map((f) => 'src/' + f), 'engine/revelatio.js', 'engine/revelatio_bg.wasm']) digest.update(readFileSync(join(here, f)));

@@ -497,7 +497,7 @@ impl Renderers {
                 "glass",
                 &mesh_layout,
                 &mesh_mod,
-                &[mesh_vbl.clone()],
+                std::slice::from_ref(&mesh_vbl),
                 tri,
                 premul_over(),
                 depth_state(true, false),
