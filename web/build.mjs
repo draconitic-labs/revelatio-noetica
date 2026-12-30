@@ -37,6 +37,7 @@ for (const d of ['fonts', 'media']) if (existsSync(join(here, d))) cpSync(join(h
 
 const digest = createHash('sha256');
 for (const f of [...readdirSync(join(here, 'src')).sort().map((f) => 'src/' + f), 'engine/revelatio.js', 'engine/revelatio_bg.wasm']) digest.update(readFileSync(join(here, f)));
+if (existsSync(join(here, 'media'))) for (const f of readdirSync(join(here, 'media')).sort()) if (/\.(mp4|webp)$/.test(f)) digest.update(readFileSync(join(here, 'media', f)));
 const v = '?v=' + digest.digest('hex').slice(0, 10);
 for (const f of ['embed.js', 'page.js', 'index.js']) {
   const p = join(out, f);
