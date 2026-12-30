@@ -93,6 +93,7 @@ export class Player extends EventTarget {
     for (const eye of this.eyes) eye.observe(this.root);
     document.addEventListener('visibilitychange', () => this.wake());
     this.gl.addEventListener('webglcontextlost', () => {
+      if (this.dead) return; // Closed on purpose, and the next picture may already be here.
       this.root.classList.remove('is-live');
       this.dead = true;
     });
