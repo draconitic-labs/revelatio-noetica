@@ -5,7 +5,7 @@ use egui::{pos2, vec2, Color32, CursorIcon, Rect, Sense, Stroke, UiBuilder};
 
 use super::{Action, AtlasApp};
 use crate::engine::camera::CamKind;
-use crate::engine::module::{PointerEvent as PE, ViewRef};
+use crate::engine::module::{Labels, PointerEvent as PE, ViewRef};
 use crate::theme::{self, DUSK, EDGE, LIGHT, LINE, MOON, VOID};
 use crate::widgets::{self, icon};
 
@@ -341,7 +341,11 @@ impl AtlasApp {
         );
         let cam = *self.engine.camera(module, mode);
         let t = self.engine.timeline.t;
-        self.engine.modules[module].overlay(&painter, rect, &cam, mode, t);
+        let mut labels = Labels::default();
+        self.engine.modules[module].overlay(&mut labels, rect, &cam, mode, t);
+        for l in labels.0 {
+            painter.text(l.pos, l.align, l.text, l.font, l.color);
+        }
 
         // Arriving at a view fades it up from black: it says what changed.
         if !self.session.prefs.reduce_motion {

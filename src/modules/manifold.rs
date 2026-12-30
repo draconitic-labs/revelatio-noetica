@@ -221,7 +221,7 @@ impl ConceptModule for ManifoldAtlas {
         rend.register_field(gpu, "geo.voronoi", VORONOI_SHADE, false);
         let d = MeshData::parametric(110, 110, |u, v| (surf(0, u, v), [0.34, 0.42, 0.60, 0.92]));
         let mut m = d.upload(gpu, &rend.mesh_bgl);
-        m.set_model(gpu, Mat4::IDENTITY, [1.0; 4], [0.0, 0.45, 0.90, 0.0]);
+        m.set_model(gpu, Mat4::IDENTITY, [1.0; 4], [0.0, 0.45, 1.0, 0.0]);
         self.surface = Some(m);
         self.rebuild(gpu);
     }

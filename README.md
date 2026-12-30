@@ -8,7 +8,21 @@ Each view shows how it computes the picture, which approximations it makes and w
 
 ![The Field Forge at 1600×900, running at 238 fps on an RTX 4060](docs/screenshot.png)
 
+## In the browser
+
+Every view runs live at its own address: **[draconitic.com/revelatio](https://draconitic.com/revelatio)**.
+To put one in a page of yours:
+
+```html
+<iframe src="https://draconitic.com/revelatio/embed/lorenz-attractor" title="Lorenz attractor"
+        width="100%" height="440" frameborder="0" loading="lazy" allow="fullscreen"></iframe>
+```
+
+Settings go in the address, as in `embed/lorenz-attractor?rho=20`. Each view's page writes the line for you with the settings you have now.
+
 ## Download
+
+**Any computer:** `revelatio-noetica.html` holds the whole atlas in one 2 MB file. Open it in a browser. It works without the internet.
 
 Choose a 64-bit archive from [GitHub Releases](https://github.com/draconitic-labs/revelatio-noetica/releases). The binary includes the atlas content and fonts.
 
@@ -63,6 +77,8 @@ revelatio --list                                        # chambers and views
 revelatio --export <id|all> [--mode N] [--size WxH] [--t sec] [--out dir]
 revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--out dir]
 revelatio --scene <file.scene.json> [--size WxH] [--out png]
+revelatio --film <file.scene.json> [--size WxH] [--n 240] [--dt 0.0333]   # raw RGBA frames on standard output
+revelatio --catalog                                     # the atlas as JSON
 ```
 
 Headless rendering still needs a graphics driver. On a machine without a GPU, Mesa's lavapipe can render in software. On Fedora x86_64, set the following environment variables.
@@ -134,6 +150,21 @@ For a per-user install from source, run [`scripts/install-desktop.sh`](scripts/i
 
 The Windows release workflow also uses `cargo build --release`. Tests run on Linux.
 
+## Build the pages
+
+You need the `wasm32-unknown-unknown` target, wasm-bindgen
+0.2.130, Node and, for a smaller file, `wasm-opt`:
+
+```sh
+scripts/build-web.sh                 # the engine, into web/engine
+npm install --no-save katex esbuild
+node web/build.mjs                   # a page for every view, into web/dist
+ESBUILD=node_modules/.bin/esbuild node web/one.mjs atlas.html   # all of them in one file, for use offline
+```
+
+`web/names.tsv` holds the names and `web/formulas.tsv` the formulas. `web/catalog.json` is
+what `revelatio --catalog` prints.
+
 ## Architecture
 
 Each chamber implements `ConceptModule`. It defines its controls, camera, solver, inspector, approximation labels and optional annotations. On each frame, `update` advances the solver and `render` describes the scene. The engine draws it with shared Rust and wgpu pipelines for both the canvas and exports.
@@ -156,6 +187,8 @@ src/
     timeline.rs  the generating time
     export.rs    PNG stills, frame sequences, scene files
   modules/       one file per concept family (the plugins)
+  web.rs         the same engine as a browser module
+web/             the pages: generator, player, walk
 shaders/         shared WGSL: complex arithmetic, OKLab phase wheel,
                  viridis/inferno/aurum, camera rays, grid engraving
 ```

@@ -213,12 +213,44 @@ pub trait ConceptModule {
     /// Screen-space engraved annotation over the canvas (interactive only).
     fn overlay(
         &self,
-        _painter: &egui::Painter,
+        _labels: &mut Labels,
         _rect: egui::Rect,
         _cam: &Camera,
         _mode: usize,
         _t: f64,
     ) {
+    }
+}
+
+/// Words over the picture, collected by a module and set by whoever is showing it:
+/// egui on the desktop, a 2D canvas in a browser.
+#[derive(Default)]
+pub struct Labels(pub Vec<Label>);
+
+pub struct Label {
+    pub pos: egui::Pos2,
+    pub align: egui::Align2,
+    pub text: String,
+    pub font: egui::FontId,
+    pub color: egui::Color32,
+}
+
+impl Labels {
+    pub fn text(
+        &mut self,
+        pos: egui::Pos2,
+        align: egui::Align2,
+        text: impl ToString,
+        font: egui::FontId,
+        color: egui::Color32,
+    ) {
+        self.0.push(Label {
+            pos,
+            align,
+            text: text.to_string(),
+            font,
+            color,
+        });
     }
 }
 
@@ -262,6 +294,9 @@ pub struct Engine {
     /// Index into `panes` of the view the side panel and filmstrip follow.
     pub focus: usize,
     pub sweeps: Vec<Sweep>,
+    /// Size of a stroke's pixel against the one the chambers were composed with, on a
+    /// canvas about 900 pixels tall. 1 keeps strokes as they are at any size.
+    pub stroke: f32,
     cameras: HashMap<(usize, usize), Camera>,
     initialized: Vec<bool>,
     defaults: Vec<serde_json::Value>,
@@ -280,6 +315,7 @@ impl Engine {
             panes: vec![ViewRef { module: 0, mode: 0 }],
             focus: 0,
             sweeps: Vec::new(),
+            stroke: 1.0,
             cameras: HashMap::new(),
             initialized: vec![false; n],
             defaults,
@@ -476,7 +512,7 @@ impl Engine {
         let u = ViewUniforms {
             view_proj: vp.to_cols_array_2d(),
             inv_view_proj: vp.inverse().to_cols_array_2d(),
-            eye: cam.eye().extend(1.0).to_array(),
+            eye: cam.eye().extend(self.stroke).to_array(),
             resolution: [
                 target.width as f32,
                 target.height as f32,

@@ -143,11 +143,11 @@ impl ConceptModule for FormsOratory {
                 "stokes",
                 "Surface & Boundary",
                 "curl F \u{00B7} dS on the cap balances F \u{00B7} dl around the rim",
-                4.6,
+                3.3,
                 0.5,
                 0.8,
             )
-            .look_at(0.0, 0.5, 0.0),
+            .look_at(0.0, 0.45, 0.0),
             RenderMode::plane(
                 "cancel",
                 "Telescoping Cells",

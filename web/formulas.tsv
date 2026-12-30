@@ -1,0 +1,114 @@
+newton.fluxions	fluent	A(x) = \int_0^x y\,dx
+newton.fluxions	fluxion	\text{slope} = \frac{\dot y}{\dot x} = \frac{dy/dt}{dx/dt}
+newton.fluxions	moment	\frac{\dot y\,o}{\dot x\,o} = \frac{\dot y}{\dot x}
+newton.fluxions	inverse	\int_a^b \frac{dy}{dx}\,dx = y(b) - y(a)
+newton.fluxions	split	\frac{\dot y}{\dot x} = \frac{dy}{dx}
+newton.fluxions	principia	\frac{dA}{dt} = \frac{L}{2m} = \text{constant} ;; T^2 \propto a^3
+newton.fluxions	solids	V = \pi \int_a^b y(x)^2\,dx
+newton.fluxions	cathedral	x = a(\tau - \sin\tau), \qquad y = a(1 - \cos\tau)
+newton.fluxions	brach	T = \int_A^B \frac{ds}{\sqrt{2gy}}
+newton.fluxions	tauto	s(t) = s_0 \cos\!\left(\sqrt{\tfrac{g}{4a}}\;t\right), \qquad T = 4\pi\sqrt{\frac{a}{g}}
+complex.domain	dc	f(z) = |f(z)|\,e^{i\arg f(z)}
+complex.domain	landscape	h(z) = \ln\bigl(1 + |f(z)|\bigr)
+complex.domain	conformal	\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+complex.domain	sphere	z = \frac{X + iY}{1 - Z}, \qquad X^2 + Y^2 + Z^2 = 1
+complex.domain	julia	z_{n+1} = z_n^2 + c
+complex.domain	mandel	z_{n+1} = z_n^2 + c, \qquad z_0 = 0
+complex.domain	moebius	f(z) = \frac{az + b}{cz + d}, \qquad ad - bc \neq 0
+analysis.fourier	epicycles	f(t) = \sum_{n} b_n \sin(n\omega t)
+analysis.fourier	stack	\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots = \frac{\pi}{4} \qquad (0 < x < \pi)
+analysis.fourier	spectrum	b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin(nx)\,dx
+analysis.fourier	gibbs	\frac{2}{\pi} \int_0^{\pi} \frac{\sin t}{t}\,dt \approx 1.179
+analysis.fourier	lissajous	x = A\sin(3s + \varphi), \qquad y = A\sin(4s)
+analysis.fourier	drawing	z(t) = \sum_{k} c_k\, e^{ikt}, \qquad c_k = \frac{1}{N} \sum_{n=0}^{N-1} z_n\, e^{-2\pi i kn/N}
+vector.fields	flow	\frac{d\mathbf{r}}{dt} = \mathbf{F}(\mathbf{r})
+vector.fields	heat	\operatorname{div}\mathbf{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y}, \qquad \operatorname{curl}\mathbf{F} = \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}
+vector.fields	probe	\oint_{\partial D} \mathbf{F}\cdot d\mathbf{r} = \iint_D \operatorname{curl}\mathbf{F}\,dA ;; \oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \iint_D \operatorname{div}\mathbf{F}\,dA
+vector.fields	weave	\frac{d\mathbf{r}}{ds} = \frac{\mathbf{F}(\mathbf{r})}{|\mathbf{F}(\mathbf{r})|}
+linalg.transform	grid	M(s) = (1 - s)I + sA
+linalg.transform	eigen	A\mathbf{v} = \lambda\mathbf{v}, \qquad \det(A - \lambda I) = 0
+linalg.transform	svd	A = U\,\Sigma\,V^{\mathsf T}
+waves.membrane	amplitude	\frac{\partial^2 u}{\partial t^2} = c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)
+waves.membrane	relief	\frac{\partial^2 u}{\partial t^2} = c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)
+waves.membrane	energy	E = \tfrac12\left(u_t^2 + c^2\,|\nabla u|^2\right)
+waves.membrane	fronts	\frac{\partial^2 u}{\partial t^2} = c^2\,\nabla^2 u
+waves.membrane	chladni	\sin nx\,\sin my + \sin mx\,\sin ny = 0
+waves.membrane	doppler	f' = \frac{f}{1 - M\cos\theta}, \qquad \sin\mu = \frac{1}{M} \quad (M > 1)
+quantum.schrodinger	psi	i\,\frac{\partial\psi}{\partial t} = -\frac12\frac{\partial^2\psi}{\partial x^2} + \frac{x^2}{2}\,\psi
+quantum.schrodinger	prob	\frac{\partial|\psi|^2}{\partial t} + \frac{\partial j}{\partial x} = 0, \qquad j = \operatorname{Im}\!\left(\psi^* \frac{\partial\psi}{\partial x}\right)
+quantum.schrodinger	phasor	\psi(x,t) = \sum_n c_n\,\varphi_n(x)\,e^{-iE_n t}, \qquad E_n = n + \tfrac12
+quantum.schrodinger	measure	P(x)\,dx = |\psi(x,t)|^2\,dx
+quantum.hydrogen	cloud	\psi_{n\ell m} = R_{n\ell}(r)\,Y_{\ell}^{m}(\theta,\varphi), \qquad E_n = -\frac{1}{2n^2}
+quantum.hydrogen	walkers	P(\text{accept}) = \min\!\left(1,\; \frac{|\psi(\mathbf{r}')|^2}{|\psi(\mathbf{r})|^2}\right)
+quantum.hydrogen	nodal	\psi_{n\ell m}(r,\theta,\varphi) = 0
+quantum.hydrogen	radial	P(r) = r^2 R_{n\ell}(r)^2, \qquad \langle r\rangle = \tfrac12\bigl[3n^2 - \ell(\ell + 1)\bigr]
+quantum.hydrogen	sample	dP = |\psi_{n\ell m}(\mathbf{r})|^2\,dV
+relativity.special	minkowski	ct' = \gamma(ct - \beta x), \qquad x' = \gamma(x - \beta ct) ;; s^2 = c^2t^2 - x^2
+relativity.special	clock	\Delta t = \gamma\,\Delta\tau, \qquad L = \frac{L_0}{\gamma}, \qquad \gamma = \frac{1}{\sqrt{1 - \beta^2}}
+relativity.special	charge	E = \frac{q}{r^2}\,\frac{1 - \beta^2}{\left(1 - \beta^2\sin^2\psi\right)^{3/2}}
+relativity.special	twins	\tau = \int \sqrt{1 - \frac{v^2}{c^2}}\;dt
+gr.schwarzschild	lensing	ds^2 = -\left(1 - \frac{2M}{r}\right)dt^2 + \frac{dr^2}{1 - 2M/r} + r^2\,d\Omega^2
+gr.schwarzschild	orbit	\left(\frac{dr}{d\tau}\right)^2 = E^2 - \left(1 - \frac{2M}{r}\right)\left(1 + \frac{L^2}{r^2}\right)
+gr.schwarzschild	veff	V(r) = \sqrt{\left(1 - \frac{2M}{r}\right)\left(1 + \frac{L^2}{r^2}\right)}
+gr.schwarzschild	funnel	z(r) = 2\sqrt{2M\,(r - 2M)}
+forms.stokes	stokes	\oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S}
+forms.stokes	cancel	\sum_{\text{cells}} \oint \omega = \oint_{\partial M} \omega
+forms.stokes	oneform	\int_\gamma dH = H(b) - H(a)
+geometry.manifolds	tangent	T_pM = \operatorname{span}\left(\frac{\partial\mathbf{r}}{\partial u}, \frac{\partial\mathbf{r}}{\partial v}\right)
+geometry.manifolds	transport	\alpha = \iint K\,dA = 2\pi(1 - \cos\theta_0)
+geometry.manifolds	curvature	K = \kappa_1\kappa_2 = \frac{eg - f^2}{EG - F^2}
+geometry.manifolds	hyperbolic	ds^2 = \frac{4\,(dx^2 + dy^2)}{(1 - x^2 - y^2)^2}
+geometry.manifolds	voronoi	V_i = \{\,\mathbf{x} : |\mathbf{x} - \mathbf{p}_i| \le |\mathbf{x} - \mathbf{p}_j| \ \text{for all } j\,\}
+topology.knots	gallery	
+topology.knots	diagram	
+topology.knots	winding	(\theta,\,\varphi) = (t,\; \alpha t), \qquad \text{closed only when } \alpha \in \mathbb{Q}
+dynamics.phase	portrait	H(\theta,\omega) = \tfrac12\omega^2 - \frac{g}{\ell}\cos\theta
+dynamics.phase	swing	\ddot\theta = -\frac{g}{\ell}\sin\theta
+dynamics.phase	energy	H(\theta,\omega) = \tfrac12\omega^2 - \frac{g}{\ell}\cos\theta
+dynamics.phase	fan	|\delta(t)| \approx |\delta_0|\,e^{\lambda t}
+dynamics.phase	wave	\theta_n(t) = A\cos(2\pi f_n t), \qquad f_n = \frac{24 + n}{12}\ \text{Hz}
+dynamics.attractor	swarm	\dot x = \sigma(y - x), \qquad \dot y = x(\rho - z) - y, \qquad \dot z = xy - \beta z
+dynamics.attractor	ribbon	|\delta(t)| \approx |\delta_0|\,e^{\lambda t}
+dynamics.attractor	logistic	x_{n+1} = r\,x_n(1 - x_n)
+dynamics.attractor	threebody	\ddot{\mathbf{r}}_i = \sum_{j \ne i} \frac{\mathbf{r}_j - \mathbf{r}_i}{|\mathbf{r}_j - \mathbf{r}_i|^3}
+em.fields	lines	\mathbf{E}(\mathbf{r}) = \sum_i q_i\,\frac{\mathbf{r} - \mathbf{r}_i}{|\mathbf{r} - \mathbf{r}_i|^3}, \qquad \mathbf{E} = -\nabla\phi
+em.fields	dipole	\psi = \sin^2\theta\left[\cos(kr - \omega t) - \frac{\sin(kr - \omega t)}{kr}\right]
+em.fields	wave	E(x,t) = E_0\cos(kx - \omega t), \qquad B(x,t) = B_0\cos(kx - \omega t)
+em.fields	cyclotron	m\dot{\mathbf{v}} = q(\mathbf{E} + \mathbf{v}\times\mathbf{B}), \qquad \omega_c = \frac{|q|B}{m}
+em.fields	caustic	x = \tfrac34\cos t - \tfrac14\cos 3t, \qquad y = \tfrac34\sin t - \tfrac14\sin 3t
+statmech.ensemble	ising	E = -J\sum_{\langle ij\rangle} s_i s_j, \qquad P \propto e^{-E/k_BT}
+statmech.ensemble	gas	f(v) = \frac{m v}{k_BT}\,e^{-mv^2/2k_BT}
+statmech.ensemble	walk	\sqrt{\langle r^2\rangle} = \ell\sqrt{N}
+statmech.ensemble	perc	p_c \approx 0.5927
+statmech.ensemble	life	
+number.rotunda	ulam	
+number.rotunda	cardioid	i \mapsto k\,i \bmod N
+number.rotunda	zeta	S_N(t) = \sum_{n=1}^{N} n^{-\frac12 - it}
+number.rotunda	staircase	\pi(x) \sim \frac{x}{\ln x}
+number.rotunda	phyllo	r_n = c\sqrt n, \qquad \theta_n = n\,\alpha, \qquad \alpha = 180^\circ(3 - \sqrt5) \approx 137.508^\circ
+number.rotunda	collatz	n \mapsto \begin{cases} n/2 & n \text{ even} \\ 3n + 1 & n \text{ odd} \end{cases}
+number.rotunda	primepolar	(r, \theta) = (\sqrt p,\; p) \qquad p \text{ prime}
+analysis.taylor	taylor	f(x) \approx \sum_{k=0}^{N} \frac{f^{(k)}(0)}{k!}\,x^k
+analysis.taylor	newton	z_{n+1} = z_n - \frac{f(z_n)}{f'(z_n)}, \qquad f(z) = z^3 - 1
+analysis.taylor	linear	f'(x_0) = \lim_{h\to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+analysis.taylor	fresnel	x(s) = \int_0^s \cos u^2\,du, \qquad y(s) = \int_0^s \sin u^2\,du
+analysis.taylor	chaosgame	\mathbf{x}_{n+1} = f_i(\mathbf{x}_n), \qquad i \text{ chosen at random}
+analysis.taylor	hilbert	D = \frac{\ln 4}{\ln 2} = 2
+waves.harmonics	breathe	\nabla^2_{S^2}\,Y_\ell^m = -\ell(\ell + 1)\,Y_\ell^m
+waves.harmonics	nodal	P_\ell^m(\cos\theta)\,\cos(m\varphi) = 0
+diffeq.odes	slope	\frac{dy}{dx} = f(x, y)
+diffeq.odes	euler	\mathbf{y}_{n+1} = \mathbf{y}_n + h\,\mathbf{f}(\mathbf{y}_n) ;; \mathbf{y}_{n+1} = \mathbf{y}_n + \frac h6\,(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4)
+diffeq.odes	vdp	\ddot x - \mu(1 - x^2)\,\dot x + x = 0
+diffeq.odes	lv	\dot x = \alpha x - \beta xy, \qquad \dot y = \delta xy - \gamma y
+diffeq.odes	resonance	|H(\omega)| = \frac{1}{\sqrt{(1 - \omega^2)^2 + (2\zeta\omega)^2}}
+diffeq.odes	sir	\dot S = -\beta SI, \qquad \dot I = \beta SI - \gamma I, \qquad \dot R = \gamma I, \qquad R_0 = \frac{\beta}{\gamma}
+diffeq.pdes	heat	\frac{\partial u}{\partial t} = \alpha\,\frac{\partial^2 u}{\partial x^2}
+diffeq.pdes	laplace	\nabla^2 u = 0
+diffeq.pdes	burgers	\frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x} = \nu\,\frac{\partial^2 u}{\partial x^2}
+diffeq.pdes	string	u(x,t) = \sum_{n=1}^{N} b_n \sin\frac{n\pi x}{L}\,\cos\frac{n\pi ct}{L}
+diffeq.pdes	grayscott	u_t = D_u\nabla^2u - uv^2 + F(1 - u) ;; v_t = D_v\nabla^2v + uv^2 - (F + k)v
+diffeq.pdes	fhn	u_t = D\,\nabla^2u + u - \frac{u^3}{3} - v, \qquad v_t = \varepsilon\,(u + \beta - \gamma v)
+statmech.montecarlo	pi	\frac{\text{inside}}{\text{all}} \to \frac{\pi}{4}
+statmech.montecarlo	buffon	P = \frac{2\ell}{\pi d}
+statmech.montecarlo	integrate	\int_a^b f\,dx \approx \text{box} \times \frac{\text{hits}}{N}, \qquad \text{error} \sim \frac{1}{\sqrt N}
+statmech.montecarlo	galton	P(k) = \binom{n}{k}\,\frac{1}{2^n}

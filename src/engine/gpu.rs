@@ -1,10 +1,16 @@
 //! GPU context and offscreen view targets. All module rendering — interactive
 //! canvas and headless export alike — goes through a [`ViewTarget`].
 
+#[cfg(not(target_arch = "wasm32"))]
 use anyhow::{anyhow, Result};
 
 pub const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
+#[cfg(not(target_arch = "wasm32"))]
 const DISPLAY_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
+/// WebGL 2 has no second reading of a texture, and the browser build needs none: it
+/// resolves straight into the page's canvas.
+#[cfg(target_arch = "wasm32")]
+const DISPLAY_FORMAT: wgpu::TextureFormat = FORMAT;
 pub const DEPTH_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 pub const SAMPLES: u32 = 4;
 
@@ -14,6 +20,7 @@ pub struct GpuContext {
     pub queue: wgpu::Queue,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl GpuContext {
     /// Headless context for export mode and tests.
     pub fn headless() -> Result<Self> {
@@ -39,13 +46,6 @@ impl GpuContext {
             }))?;
         Ok(Self { device, queue })
     }
-
-    pub fn from_eframe(rs: &eframe::egui_wgpu::RenderState) -> Self {
-        Self {
-            device: rs.device.clone(),
-            queue: rs.queue.clone(),
-        }
-    }
 }
 
 /// Per-view uniforms available to every pipeline (bind group 0).
@@ -54,6 +54,7 @@ impl GpuContext {
 pub struct ViewUniforms {
     pub view_proj: [[f32; 4]; 4],
     pub inv_view_proj: [[f32; 4]; 4],
+    /// xyz = the eye; w = the engine's stroke scale
     pub eye: [f32; 4],
     /// x,y = resolution in px; z = time; w = aspect (w/h)
     pub resolution: [f32; 4],
@@ -66,7 +67,7 @@ impl Default for ViewUniforms {
         Self {
             view_proj: glam::Mat4::IDENTITY.to_cols_array_2d(),
             inv_view_proj: glam::Mat4::IDENTITY.to_cols_array_2d(),
-            eye: [0.0; 4],
+            eye: [0.0, 0.0, 0.0, 1.0],
             resolution: [1.0, 1.0, 0.0, 1.0],
             p: [[0.0; 4]; 12],
         }
@@ -211,6 +212,7 @@ impl ViewTarget {
         })
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     /// Read back the resolved image as tightly-packed RGBA8 rows.
     pub fn read_pixels(&self, gpu: &GpuContext) -> Result<Vec<u8>> {
         let bpr = (self.width * 4).div_ceil(256) * 256;

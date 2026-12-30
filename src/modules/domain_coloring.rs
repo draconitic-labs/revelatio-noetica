@@ -639,17 +639,10 @@ impl ConceptModule for DomainColoring {
         }
     }
 
-    fn overlay(
-        &self,
-        painter: &egui::Painter,
-        rect: egui::Rect,
-        cam: &Camera,
-        mode: usize,
-        _t: f64,
-    ) {
+    fn overlay(&self, labels: &mut Labels, rect: egui::Rect, cam: &Camera, mode: usize, _t: f64) {
         if mode == 0 || mode == 2 {
             if let Some(p) = to_screen(cam, rect, Vec3::new(2.05, 0.08, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "Re",
@@ -658,7 +651,7 @@ impl ConceptModule for DomainColoring {
                 );
             }
             if let Some(p) = to_screen(cam, rect, Vec3::new(0.06, 2.05, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "Im",

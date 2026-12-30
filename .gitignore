@@ -1,3 +1,6 @@
 /target/
 /exports/shots/
 *.log
+/web/engine/
+/web/dist/
+/web/media/

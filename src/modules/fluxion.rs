@@ -1230,14 +1230,7 @@ impl ConceptModule for FluxionChamber {
         }
     }
 
-    fn overlay(
-        &self,
-        painter: &egui::Painter,
-        rect: egui::Rect,
-        cam: &Camera,
-        mode: usize,
-        _t: f64,
-    ) {
+    fn overlay(&self, labels: &mut Labels, rect: egui::Rect, cam: &Camera, mode: usize, _t: f64) {
         let k = self.k();
         let s = self.s.max(1e-4);
         let f = fluent(k, s);
@@ -1252,7 +1245,7 @@ impl ConceptModule for FluxionChamber {
                     rect,
                     p + Vec3::new(f.dx as f32 * vscale + 0.15, 0.0, 0.0),
                 ) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::LEFT_CENTER,
                         "\u{1E8B}",
@@ -1265,7 +1258,7 @@ impl ConceptModule for FluxionChamber {
                     rect,
                     p + Vec3::new(0.0, f.dy as f32 * vscale + 0.18, 0.0),
                 ) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_BOTTOM,
                         "\u{1E8F}",
@@ -1276,7 +1269,7 @@ impl ConceptModule for FluxionChamber {
             }
             2 => {
                 if let Some(sp) = to_screen(cam, rect, LENS + Vec3::new(0.0, 1.37, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_BOTTOM,
                         "the moment, magnified",
@@ -1285,14 +1278,14 @@ impl ConceptModule for FluxionChamber {
                     );
                 }
                 if let Some(sp) = to_screen(cam, rect, LENS) {
-                    painter.text(
+                    labels.text(
                         sp + egui::vec2(0.0, 30.0),
                         egui::Align2::CENTER_TOP,
                         "\u{1E8B}o",
                         crate::theme::math_font(13.0),
                         gold,
                     );
-                    painter.text(
+                    labels.text(
                         sp + egui::vec2(46.0, -8.0),
                         egui::Align2::LEFT_CENTER,
                         "\u{1E8F}o",
@@ -1303,7 +1296,7 @@ impl ConceptModule for FluxionChamber {
             }
             3 => {
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(0.3, 3.0, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::LEFT_CENTER,
                         "fluent  y(x)",
@@ -1312,7 +1305,7 @@ impl ConceptModule for FluxionChamber {
                     );
                 }
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(0.3, -1.0, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::LEFT_CENTER,
                         "fluxion  \u{1E8F}/\u{1E8B}",
@@ -1323,14 +1316,14 @@ impl ConceptModule for FluxionChamber {
             }
             4 => {
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(1.8, 3.6, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_CENTER,
                         "NEWTON \u{2014} \u{1E8B}, \u{1E8F}",
                         egui::FontId::proportional(14.0),
                         gold,
                     );
-                    painter.text(
+                    labels.text(
                         sp + egui::vec2(0.0, 16.0),
                         egui::Align2::CENTER_CENTER,
                         "velocities of generation",
@@ -1339,14 +1332,14 @@ impl ConceptModule for FluxionChamber {
                     );
                 }
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(6.2, 3.6, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_CENTER,
                         "LEIBNIZ \u{2014} dx, dy",
                         egui::FontId::proportional(14.0),
                         blue,
                     );
-                    painter.text(
+                    labels.text(
                         sp + egui::vec2(0.0, 16.0),
                         egui::Align2::CENTER_CENTER,
                         "ratios of vanishing differences",
@@ -1357,7 +1350,7 @@ impl ConceptModule for FluxionChamber {
             }
             5 => {
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(0.0, -0.35, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_TOP,
                         "Sol",
@@ -1368,7 +1361,7 @@ impl ConceptModule for FluxionChamber {
             }
             7 => {
                 if let Some(sp) = to_screen(cam, rect, Vec3::new(4.0, 5.6, 0.0)) {
-                    painter.text(
+                    labels.text(
                         sp,
                         egui::Align2::CENTER_CENTER,
                         "\u{1E8B}   \u{1E8F}   \u{1E8D}",

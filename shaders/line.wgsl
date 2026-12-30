@@ -44,7 +44,8 @@ fn vs_main(@builtin(vertex_index) vi: u32, li: LineIn) -> LineOut {
     if (len < 1e-4) { d = vec2<f32>(1.0, 0.0); } else { d = d / len; }
     let nrm = vec2<f32>(-d.y, d.x);
 
-    let w = mix(li.w0, li.w1, t);
+    // A line thins more slowly than the canvas shrinks, or small canvases lose it.
+    let w = mix(li.w0, li.w1, t) * pow(U.eye.w, 0.7);
     let core = max(w * 0.5, 0.10);
     let half_w = core + 1.6;
 

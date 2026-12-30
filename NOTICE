@@ -16,6 +16,10 @@ Embedded in the binary:
   assets/fonts/NotoSansMath.ttf       Noto Sans Math 3.000
       Copyright 2022 Google LLC. Noto is a trademark of Google Inc.
 
+On the web pages:
+  web/fonts/cormorant.woff2, web/fonts/inter.woff2  Cormorant Garamond and Inter,
+      as above, reduced to the characters the pages use
+
 In the repository but not embedded:
   assets/fonts/Spectral.ttf, assets/fonts/SpectralMedium.ttf  Spectral 2.005
       Copyright 2017 The Spectral Project Authors

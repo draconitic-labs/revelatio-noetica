@@ -614,26 +614,19 @@ impl ConceptModule for RelativityTheatre {
         }
     }
 
-    fn overlay(
-        &self,
-        painter: &egui::Painter,
-        rect: egui::Rect,
-        cam: &Camera,
-        mode: usize,
-        _t: f64,
-    ) {
+    fn overlay(&self, labels: &mut Labels, rect: egui::Rect, cam: &Camera, mode: usize, _t: f64) {
         if mode == 1 {
             let gamma = 1.0 / (1.0 - self.beta() * self.beta()).sqrt();
             let gold = egui::Color32::from_rgb(235, 195, 110);
             if let Some(p) = to_screen(cam, rect, Vec3::new(-2.6, 2.5, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::CENTER_BOTTOM,
                     "at rest",
                     crate::theme::math_font(12.0),
                     crate::theme::OVERLAY_DIM,
                 );
-                painter.text(
+                labels.text(
                     p + egui::vec2(0.0, -16.0),
                     egui::Align2::CENTER_BOTTOM,
                     "ticks \u{00D7} 1.000".to_string(),
@@ -642,14 +635,14 @@ impl ConceptModule for RelativityTheatre {
                 );
             }
             if let Some(p) = to_screen(cam, rect, Vec3::new(1.6, 2.5, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::CENTER_BOTTOM,
                     "moving",
                     crate::theme::math_font(12.0),
                     crate::theme::OVERLAY_DIM,
                 );
-                painter.text(
+                labels.text(
                     p + egui::vec2(0.0, -16.0),
                     egui::Align2::CENTER_BOTTOM,
                     format!("ticks \u{00D7} 1/\u{03B3} = {:.3}", 1.0 / gamma),
@@ -662,7 +655,7 @@ impl ConceptModule for RelativityTheatre {
             let gold = egui::Color32::from_rgb(235, 195, 110);
             let blue = egui::Color32::from_rgb(130, 175, 240);
             if let Some(p) = to_screen(cam, rect, Vec3::new(3.3, 0.15, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "x",
@@ -671,7 +664,7 @@ impl ConceptModule for RelativityTheatre {
                 );
             }
             if let Some(p) = to_screen(cam, rect, Vec3::new(0.12, 3.3, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "ct",
@@ -681,7 +674,7 @@ impl ConceptModule for RelativityTheatre {
             }
             let b = self.beta() as f32;
             if let Some(p) = to_screen(cam, rect, Vec3::new(3.2, 3.2 * b + 0.15, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "x\u{2032}",
@@ -690,7 +683,7 @@ impl ConceptModule for RelativityTheatre {
                 );
             }
             if let Some(p) = to_screen(cam, rect, Vec3::new(3.2 * b + 0.12, 3.2, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::LEFT_BOTTOM,
                     "ct\u{2032}",
@@ -699,7 +692,7 @@ impl ConceptModule for RelativityTheatre {
                 );
             }
             if let Some(p) = to_screen(cam, rect, Vec3::new(2.9, 2.9, 0.0)) {
-                painter.text(
+                labels.text(
                     p,
                     egui::Align2::RIGHT_BOTTOM,
                     "light",

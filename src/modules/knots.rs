@@ -63,6 +63,17 @@ fn knot_pt(k: usize, comp: usize, s: f32, breathe: f32) -> Vec3 {
 /// Samples cut on each side of an undercrossing in the diagram.
 const GAP_SAMPLES: usize = 6;
 
+/// The knot as its diagram sees it: looking down the axis it winds around, which
+/// gives each of these knots as few crossings as it can have. z is height.
+fn diagram_pt(k: usize, comp: usize, s: f32, breathe: f32) -> Vec3 {
+    let p = knot_pt(k, comp, s, breathe);
+    if k <= 3 {
+        Vec3::new(p.x, -p.z, p.y)
+    } else {
+        p
+    }
+}
+
 /// Where two segments of the (x, y) shadow cross, as a fraction along each.
 fn shadow_crossing(a0: Vec3, a1: Vec3, b0: Vec3, b1: Vec3) -> Option<(f32, f32)> {
     let (rx, ry) = (a1.x - a0.x, a1.y - a0.y);
@@ -82,7 +93,7 @@ fn shadow_crossing(a0: Vec3, a1: Vec3, b0: Vec3, b1: Vec3) -> Option<(f32, f32)>
 fn under_crossings(k: usize, comp: usize, breathe: f32, n: usize) -> Vec<usize> {
     let strand = |c: usize| -> Vec<Vec3> {
         (0..=n)
-            .map(|i| knot_pt(k, c, i as f32 / n as f32, breathe))
+            .map(|i| diagram_pt(k, c, i as f32 / n as f32, breathe))
             .collect()
     };
     let mine = strand(comp);
@@ -214,22 +225,22 @@ impl ConceptModule for KnotReliquary {
                 "gallery",
                 "Tube Gallery",
                 "The knot as an iridescent solid tube, breathing through isotopies",
-                6.0,
-                0.35,
+                5.0,
+                0.55,
                 0.6,
             ),
             RenderMode::plane(
                 "diagram",
                 "Crossing Diagram",
                 "The projection with honest over/under gaps",
-                2.4,
+                2.15,
             ),
             RenderMode::orbit(
                 "winding",
                 "The Winding Loom",
                 "Slope p/q closes into a knot; irrational slope never closes at all",
-                6.0,
-                0.45,
+                4.9,
+                0.6,
                 0.7,
             ),
         ]
@@ -336,7 +347,7 @@ impl ConceptModule for KnotReliquary {
                 let n = 620;
                 for comp in 0..components(k) {
                     let pts: Vec<Vec3> = (0..=n)
-                        .map(|i| knot_pt(k, comp, i as f32 / n as f32, breathe))
+                        .map(|i| diagram_pt(k, comp, i as f32 / n as f32, breathe))
                         .collect();
                     // Cut this strand wherever another passes above it in the shadow.
                     let mut gap = vec![false; n + 1];
@@ -400,7 +411,7 @@ impl ConceptModule for KnotReliquary {
             }
         }
         out.push(def("Isotopy: deformation without tearing or crossing \u{2014} the breathing changes nothing that matters."));
-        out.push(note("Every over/under gap is computed from real depth. A side-on shadow can show extra crossings; in a trefoil's minimal diagram, swapping a single crossing unties the knot."));
+        out.push(note("Every over/under gap is computed from real depth. In a trefoil's diagram, swapping a single crossing unties the knot."));
         out
     }
 
@@ -435,10 +446,17 @@ mod tests {
     }
 
     #[test]
-    fn a_crossing_has_exactly_one_strand_under_it() {
-        // A trefoil's shadow may show extra crossings, but never fewer than three.
-        let crossings = under_crossings(0, 0, 0.0, 620).len();
-        assert!(crossings >= 3, "{crossings}");
+    fn each_diagram_has_its_knots_crossing_number() {
+        for (k, crossings) in [(0, 3), (1, 5), (2, 8), (3, 4)] {
+            for breathe in [-1.0, 0.0, 1.0] {
+                assert_eq!(
+                    under_crossings(k, 0, breathe, 620).len(),
+                    crossings,
+                    "{} breathing {breathe}",
+                    KNOT_NAMES[k]
+                );
+            }
+        }
     }
 
     #[test]
