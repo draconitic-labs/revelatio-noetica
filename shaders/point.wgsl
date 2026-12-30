@@ -25,12 +25,13 @@ fn vs_main(@builtin(vertex_index) vi: u32, pt: PtIn) -> PtOut {
         return out;
     }
     let n = c.xyz / c.w;
-    let r_px = pt.size * (1.0 + pt.glow) + 1.5;
+    let size = pt.size * U.eye.w;
+    let r_px = size * (1.0 + pt.glow) + 1.5 * min(U.eye.w, 1.0);
     let s = (n.xy * 0.5 + 0.5) * U.res.xy + corner * r_px;
     out.pos = vec4<f32>(s / U.res.xy * 2.0 - 1.0, n.z, 1.0);
     out.color = pt.color;
     out.uv = corner;
-    out.core_frac = pt.size / r_px;
+    out.core_frac = size / r_px;
     return out;
 }
 

@@ -449,7 +449,7 @@ impl ConceptModule for WaveTable {
         self.tex = Some(tex);
         // Relief mesh: 100x100 decimated height field.
         let d = MeshData::parametric(100, 100, |u, v| {
-            (Vec3::new((u - 0.5) * 8.0, 0.0, (v - 0.5) * 8.0), [1.0; 4])
+            (Vec3::new((u - 0.5) * 8.0, 0.0, (v - 0.5) * 8.0), [0.0; 4])
         });
         let mut m = d.upload(gpu, &rend.mesh_bgl);
         m.set_model(gpu, glam::Mat4::IDENTITY, [1.0; 4], [0.0, 0.40, 1.0, 0.0]);

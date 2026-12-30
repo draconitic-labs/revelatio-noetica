@@ -230,6 +230,7 @@ fn make_pipeline(
     topology: wgpu::PrimitiveTopology,
     blend: wgpu::BlendState,
     depth: wgpu::DepthStencilState,
+    cull: Option<wgpu::Face>,
 ) -> wgpu::RenderPipeline {
     gpu.device
         .create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -253,7 +254,7 @@ fn make_pipeline(
             }),
             primitive: wgpu::PrimitiveState {
                 topology,
-                cull_mode: None,
+                cull_mode: cull,
                 ..Default::default()
             },
             depth_stencil: Some(depth),
@@ -310,7 +311,8 @@ pub struct Renderers {
     line_pipes: HashMap<LineLayer, wgpu::RenderPipeline>,
     point_world: wgpu::RenderPipeline,
     mesh_pipe: wgpu::RenderPipeline,
-    mesh_pipe_transparent: wgpu::RenderPipeline,
+    /// Far side of a glass surface, then its near side.
+    glass_pipes: [wgpu::RenderPipeline; 2],
     line_buf: InstBuf,
     point_buf: InstBuf,
     fs: HashMap<&'static str, FsShader>,
@@ -419,6 +421,7 @@ impl Renderers {
                 strip,
                 premul_over(),
                 depth_state(true, false),
+                None,
             ),
         );
         line_pipes.insert(
@@ -432,6 +435,7 @@ impl Renderers {
                 strip,
                 additive(),
                 depth_state(true, false),
+                None,
             ),
         );
         line_pipes.insert(
@@ -445,6 +449,7 @@ impl Renderers {
                 strip,
                 premul_over(),
                 depth_state(false, false),
+                None,
             ),
         );
         line_pipes.insert(
@@ -458,6 +463,7 @@ impl Renderers {
                 strip,
                 additive(),
                 depth_state(false, false),
+                None,
             ),
         );
 
@@ -470,6 +476,7 @@ impl Renderers {
             strip,
             additive(),
             depth_state(true, false),
+            None,
         );
 
         let tri = wgpu::PrimitiveTopology::TriangleList;
@@ -482,17 +489,21 @@ impl Renderers {
             tri,
             premul_over(),
             depth_state(true, true),
+            None,
         );
-        let mesh_pipe_transparent = make_pipeline(
-            gpu,
-            "mesh-t",
-            &mesh_layout,
-            &mesh_mod,
-            &[mesh_vbl],
-            tri,
-            premul_over(),
-            depth_state(true, false),
-        );
+        let glass_pipes = [wgpu::Face::Front, wgpu::Face::Back].map(|cull| {
+            make_pipeline(
+                gpu,
+                "glass",
+                &mesh_layout,
+                &mesh_mod,
+                std::slice::from_ref(&mesh_vbl),
+                tri,
+                premul_over(),
+                depth_state(true, false),
+                Some(cull),
+            )
+        });
 
         let sampler = gpu.device.create_sampler(&wgpu::SamplerDescriptor {
             label: Some("field-sampler"),
@@ -509,7 +520,7 @@ impl Renderers {
             line_pipes,
             point_world,
             mesh_pipe,
-            mesh_pipe_transparent,
+            glass_pipes,
             line_buf: InstBuf::new(gpu, 1 << 20),
             point_buf: InstBuf::new(gpu, 1 << 18),
             fs: HashMap::new(),
@@ -705,16 +716,18 @@ fn fs_main(in: FsOut) -> @location(0) vec4<f32> {{
             }
 
             for m in &scene.meshes {
-                let transparent = m.alpha() < 0.999;
-                pass.set_pipeline(if transparent {
-                    &self.mesh_pipe_transparent
-                } else {
-                    &self.mesh_pipe
-                });
                 pass.set_bind_group(1, &m.bind_group, &[]);
                 pass.set_vertex_buffer(0, m.vbuf.slice(..));
                 pass.set_index_buffer(m.ibuf.slice(..), wgpu::IndexFormat::Uint32);
-                pass.draw_indexed(0..m.n_idx, 0, 0..1);
+                let pipes = if m.alpha() < 0.999 {
+                    &self.glass_pipes[..]
+                } else {
+                    std::slice::from_ref(&self.mesh_pipe)
+                };
+                for pipe in pipes {
+                    pass.set_pipeline(pipe);
+                    pass.draw_indexed(0..m.n_idx, 0, 0..1);
+                }
             }
 
             pass.set_vertex_buffer(0, self.line_buf.buf.slice(..));

@@ -1,0 +1,114 @@
+newton.fluxions	fluent	area-under-a-curve	Area under a curve	Fundamental theorem of calculus	A moving point draws the curve while its height sweeps out the area below.
+newton.fluxions	fluxion	velocity-vector	Velocity along a curve	Velocity	A point rides a curve carrying its velocity and the two components that make it.
+newton.fluxions	moment	infinitesimal	Newton’s moments	Fluxion	The small triangle of dx and dy at a moving point, magnified.
+newton.fluxions	inverse	slope-and-area	A slope and its area	Antiderivative	The slope below, the curve above. The area under one is the height of the other.
+newton.fluxions	split	newton-leibniz	Newton and Leibniz, side by side	Leibniz–Newton calculus controversy	One curve twice: as a motion with a velocity, and as a staircase of small differences.
+newton.fluxions	principia	keplers-second-law	Kepler’s second law	Kepler's laws of planetary motion	A planet sweeps equal areas in equal times. Change the eccentricity.
+newton.fluxions	solids	solid-of-revolution	Solid of revolution	Solid of revolution	A curve turns about an axis and leaves a surface behind it.
+newton.fluxions	cathedral	cycloid	The cycloid	Cycloid	A point on a rolling wheel, drawn as an arcade.
+newton.fluxions	brach	brachistochrone	Brachistochrone race	Brachistochrone curve	Three beads race down a straight line, a sagging curve and a cycloid. The cycloid wins.
+newton.fluxions	tauto	tautochrone	Tautochrone curve	Tautochrone curve	Six beads start at different heights on a cycloid and reach the bottom together.
+complex.domain	dc	domain-coloring	Domain coloring	Domain coloring	A complex function as colour: hue is the argument, brightness the size. Pick one of nine functions.
+complex.domain	landscape	analytic-landscape	Analytic landscape	Domain coloring	A complex function as a landscape. Zeros are pits, poles are peaks, colour is the argument.
+complex.domain	conformal	conformal-map	Conformal map	Conformal map	A square grid carried from z to f(z). Its crossings stay right angles.
+complex.domain	sphere	riemann-sphere	Riemann sphere	Riemann sphere	The complex plane wrapped round a ball, with infinity as a point at the top.
+complex.domain	julia	julia-set	Julia set	Julia set	The Julia set of z² + c while c travels round a circle.
+complex.domain	mandel	mandelbrot-set	Mandelbrot set	Mandelbrot set	Drag and zoom. Every pixel is worked out again as you move.
+complex.domain	moebius	mobius-transformation	Möbius transformation	Möbius transformation	Points spiral from one fixed point to the other, and circles stay circles.
+analysis.fourier	epicycles	fourier-series	Fourier series as rotating circles	Fourier series	A chain of circles adds up to a square wave. Add circles and the corners sharpen.
+analysis.fourier	stack	harmonics	Harmonics of a wave	Harmonic	Each sine wave on its own, and all of them added together.
+analysis.fourier	spectrum	frequency-spectrum	Spectrum of a waveform	Fourier series	How much of each harmonic a square, sawtooth or triangle wave holds.
+analysis.fourier	gibbs	gibbs-phenomenon	Gibbs phenomenon	Gibbs phenomenon	At a jump, a Fourier series overshoots by about 9% however many terms you add.
+analysis.fourier	lissajous	lissajous-curve	Lissajous curve	Lissajous curve	Two vibrations at right angles. The ratio of their frequencies draws the figure.
+analysis.fourier	drawing	fourier-epicycles-drawing	Drawing with Fourier epicycles	Deferent and epicycle	Eight rotating circles, joined tip to tip, draw a heart.
+vector.fields	flow	vector-field	Vector field	Vector field	Arrows on a grid, and particles carried along by them.
+vector.fields	heat	divergence-and-curl	Divergence and curl	Divergence	Where a field spreads, where it gathers and where it turns, as colour.
+vector.fields	probe	flux-and-circulation	Flux and circulation	Flux	Drag a circle through a field and read what flows out of it and what flows around it.
+vector.fields	weave	streamlines	Streamlines	Streamlines, streaklines, and pathlines	Hundreds of streamlines of one field at once.
+linalg.transform	grid	matrix-transformation	Matrix as a transformation	Linear map	Drag two basis vectors and the whole grid follows. The determinant is how much areas grow.
+linalg.transform	eigen	eigenvectors	Eigenvectors	Eigenvalues and eigenvectors	A matrix turns almost every direction. The ones it only stretches are its eigenvectors.
+linalg.transform	svd	singular-value-decomposition	Singular value decomposition	Singular value decomposition	Any matrix, taken in three steps: rotate, stretch, rotate.
+waves.membrane	amplitude	double-slit	Double-slit wave interference	Double-slit experiment	Waves meet two slits and interfere. Click or drag to strike the surface.
+waves.membrane	relief	wave-equation	Wave equation	Wave equation	Two vibrating points send waves across a sheet.	preset=3
+waves.membrane	energy	wave-energy	Energy in a wave	Sound energy density	Where the energy sits as waves pass two slits.
+waves.membrane	fronts	huygens-principle	Wavefronts and Huygens’ principle	Huygens–Fresnel principle	Only the crests, spreading as rings from each slit.
+waves.membrane	chladni	chladni-figures	Chladni figures	Ernst Chladni	The still lines of a vibrating square, where the sand would gather.
+waves.membrane	doppler	doppler-effect	Doppler effect and the Mach cone	Doppler effect	Wavefronts crowd ahead of a moving source. Past the speed of sound they pile into a cone.
+quantum.schrodinger	psi	wave-function	Quantum wave function	Wave function	A wave packet in a harmonic well, coloured by its phase.
+quantum.schrodinger	prob	probability-current	Probability density and current	Probability current	Where the particle might be found, and which way that chance is moving.
+quantum.schrodinger	phasor	quantum-superposition	Superposition of energy states	Quantum superposition	Each energy state turns like a clock hand at its own speed.
+quantum.schrodinger	measure	born-rule	Quantum measurement	Born rule	Measure again and again. The hits pile up into the wave function’s square.
+quantum.hydrogen	cloud	hydrogen-orbitals	Hydrogen atomic orbitals	Atomic orbital	The electron cloud of hydrogen, coloured by phase. Choose n, l and m.
+quantum.hydrogen	walkers	electron-cloud	Electron cloud	Atomic orbital	24,000 points that are always moving and always spread like the electron.
+quantum.hydrogen	nodal	orbital-nodes	Nodes of an orbital	Node (physics)	Gold where the wave function is positive, blue where it’s negative, dark at the nodes between.
+quantum.hydrogen	radial	radial-distribution	Radial distribution of hydrogen	Atomic orbital	How likely the electron is to be found at each distance from the proton.
+quantum.hydrogen	sample	orbital-measurements	An orbital, one electron at a time	Born rule	Single measurements of where the electron is, collecting into the orbital.
+relativity.special	minkowski	minkowski-diagram	Minkowski spacetime diagram	Spacetime diagram	Drag two events and change the speed. If they are far enough apart, which came first can change places.
+relativity.special	clock	time-dilation	Light clock and time dilation	Time dilation	The same photon in a clock at rest and a clock in motion. The moving clock ticks slower.
+relativity.special	charge	moving-charge-field	Electric field of a moving charge	Relativistic electromagnetism	The faster a charge moves, the flatter its field.
+relativity.special	twins	twin-paradox	Twin paradox	Twin paradox	Two paths between the same two meetings, with the clock ticks marked along each.
+gr.schwarzschild	lensing	black-hole	Black hole and gravitational lensing	Gravitational lens	Light bent round a black hole, traced for every pixel. Drag to look from another side.
+gr.schwarzschild	orbit	precessing-orbit	Orbit around a black hole	Two-body problem in general relativity	An ellipse that never closes: the perihelion moves on with each turn.
+gr.schwarzschild	veff	effective-potential	Effective potential of a black hole	Schwarzschild geodesics	Which orbits hold, which fall in, and where the last stable one lies.
+gr.schwarzschild	funnel	curved-space	Curved space around a black hole	Schwarzschild metric	Flamm’s paraboloid: the shape of space outside a black hole, to scale.
+forms.stokes	stokes	stokes-theorem	Stokes’ theorem	Stokes' theorem	The curl through a surface equals the circulation round its edge.
+forms.stokes	cancel	greens-theorem	Green’s theorem	Green's theorem	Small loops tile a square. Inside edges cancel in pairs, and only the rim is left.
+forms.stokes	oneform	differential-forms	Differential one-form	Differential form	A one-form as a stack of level lines. Its value along a path is how many it crosses.
+geometry.manifolds	tangent	tangent-space	Tangent plane to a surface	Tangent space	A plane that touches the surface at one moving point.
+geometry.manifolds	transport	parallel-transport	Parallel transport	Parallel transport	Carry a vector round a circle on a sphere, never turning it. It comes back turned.
+geometry.manifolds	curvature	gaussian-curvature	Gaussian curvature	Gaussian curvature	A torus curves one way outside and the other way inside. The sphere and the saddle are in the list.	kheat=1&surf=1
+geometry.manifolds	hyperbolic	poincare-disk	Poincaré disk	Poincaré disk model	Straight lines of the hyperbolic plane, meeting the edge at right angles.
+geometry.manifolds	voronoi	voronoi-diagram	Voronoi diagram	Voronoi diagram	Twelve wandering points divide the plane by which of them is nearest.
+topology.knots	gallery	knots	Mathematical knots	Knot theory	Trefoil, figure-eight and torus knots as solid tubes. Drag to turn them.
+topology.knots	diagram	knot-diagram	Knot diagram	Knot theory	A knot flattened, with a gap wherever one strand passes under another. Count the gaps.
+topology.knots	winding	torus-knot	Lines on a torus	Torus knot	A line wound round a ring closes into a knot if its slope is a fraction, and never closes if it isn’t.
+dynamics.phase	portrait	phase-portrait	Phase portrait of a pendulum	Phase portrait	Every way a pendulum can move, on one map. Click to start one.
+dynamics.phase	swing	pendulum	Pendulum	Pendulum (mechanics)	One pendulum, with gravity and friction to change.
+dynamics.phase	energy	energy-landscape	Energy surface of a pendulum	Hamiltonian mechanics	The pendulum’s energy as a landscape, with its paths as contour lines.
+dynamics.phase	fan	double-pendulum	Double pendulum	Double pendulum	150 double pendulums that start almost the same. Give them a few seconds.
+dynamics.phase	wave	pendulum-wave	Pendulum wave	Pendulum	A row of pendulums, each a little shorter than the last, falls out of step and back in.
+dynamics.attractor	swarm	lorenz-attractor	Lorenz attractor	Lorenz system	26,000 points follow Lorenz’s equations and settle on the butterfly. Rössler’s attractor is one switch away.
+dynamics.attractor	ribbon	butterfly-effect	Butterfly effect	Butterfly effect	Two paths that start 0.00002 apart stay together for a while, then don’t.
+dynamics.attractor	logistic	logistic-map	Logistic map bifurcation	Logistic map	One value splits into two, then four, then chaos.
+dynamics.attractor	threebody	three-body-problem	Three-body figure eight	Three-body problem	Three equal masses chase each other round a figure eight, found in 1993 and proved in 2000.
+em.fields	lines	electric-field-lines	Electric field lines	Field line	Drag four charges and the lines redraw round them.
+em.fields	dipole	dipole-radiation	Radiation from a dipole	Dipole antenna	Field lines pinch off from an oscillating dipole and leave as light.
+em.fields	wave	electromagnetic-wave	Electromagnetic wave	Electromagnetic radiation	The electric and magnetic fields of a light wave, at right angles and in step.
+em.fields	cyclotron	cyclotron-motion	Charged particles in a magnetic field	Cyclotron motion	Charges circle in a magnetic field, and a steady electric field makes them drift sideways.
+em.fields	caustic	caustic	Coffee cup caustic	Caustic (optics)	Light reflected inside a cup gathers along the bright curve you see in your coffee.
+statmech.ensemble	ising	ising-model	Ising model	Ising model	16,384 spins that follow their neighbours. Cool them past 2.269 and they take sides.
+statmech.ensemble	gas	ideal-gas	Gas in a box	Maxwell–Boltzmann distribution	900 discs start at one speed and collide their way to the Maxwell–Boltzmann curve.
+statmech.ensemble	walk	random-walk	Random walk and diffusion	Random walk	7,000 random walks spread out as the square root of time.
+statmech.ensemble	perc	percolation	Percolation threshold	Percolation threshold	Open cells at random. Near 59.3% a path suddenly crosses the whole square.
+statmech.ensemble	life	game-of-life	Conway’s Game of Life	Conway's Game of Life	Three rules, a random start, and what grows out of them.
+number.rotunda	ulam	ulam-spiral	Ulam spiral	Ulam spiral	40,000 whole numbers in a spiral. The primes line up on diagonals.
+number.rotunda	cardioid	times-table-cardioid	Times tables on a circle	Cardioid	Join each number to k times itself round a circle. Two gives a cardioid, three a nephroid.
+number.rotunda	zeta	riemann-zeta-function	Riemann zeta function	Riemann zeta function	The sum for zeta on the critical line, one step at a time.
+number.rotunda	staircase	prime-counting-function	Prime-counting function	Prime-counting function	How many primes there are below x, against x / ln x.
+number.rotunda	phyllo	golden-angle	Golden angle and sunflower seeds	Phyllotaxis	Each seed is turned 137.5° from the last. A quarter of a degree either way opens gaps.
+number.rotunda	collatz	collatz-conjecture	Collatz conjecture	Collatz conjecture	Halve the evens, triple the odds and add one. The paths grow like coral.
+number.rotunda	primepolar	prime-spiral	Primes in a spiral	Prime number	Each prime p set at angle p. They fall into curved arms.
+analysis.taylor	taylor	taylor-series	Taylor series	Taylor series	A polynomial takes on terms and hugs the curve further and further out.
+analysis.taylor	newton	newton-fractal	Newton fractal	Newton fractal	Which cube root of one does Newton’s method find? Colour every starting point by the answer.
+analysis.taylor	linear	derivative	Derivative as local straightness	Derivative	Zoom in on a smooth curve until it’s a straight line.
+analysis.taylor	fresnel	euler-spiral	Euler spiral	Euler spiral	The curve whose bend grows steadily, used where a railway enters a turn.
+analysis.taylor	chaosgame	chaos-game	Chaos game	Chaos game	Jump halfway to a random corner, over and over, and a Sierpiński triangle appears.
+analysis.taylor	hilbert	hilbert-curve	Hilbert curve	Hilbert curve	One line that fills a square, order by order.
+waves.harmonics	breathe	spherical-harmonics	Spherical harmonics	Spherical harmonics	A ball vibrating in one of its natural modes. Choose l and m.
+waves.harmonics	nodal	spherical-harmonics-nodes	Nodal lines of spherical harmonics	Spherical harmonics	The lines on the ball that never move.
+diffeq.odes	slope	slope-field	Slope field	Slope field	A differential equation as a field of small slopes. Click to run a solution through it.
+diffeq.odes	euler	euler-vs-runge-kutta	Euler’s method and Runge–Kutta	Runge–Kutta methods	The same equation and the same step. One drifts off the circle, one stays on.
+diffeq.odes	vdp	van-der-pol-oscillator	Van der Pol oscillator	Van der Pol oscillator	Start anywhere, and end on the same loop.
+diffeq.odes	lv	predator-prey	Predator and prey	Lotka–Volterra equations	The Lotka–Volterra equations: foxes follow rabbits round and round.
+diffeq.odes	resonance	resonance	Resonance	Resonance	Push an oscillator at different speeds and find the one where it swings widest.
+diffeq.odes	sir	sir-model	SIR epidemic model	Compartmental models (epidemiology)	Susceptible, infected, recovered. Change how fast it spreads.
+diffeq.pdes	heat	heat-equation	Heat equation	Heat equation	Heat spreads along a rod. Sharp edges go first.
+diffeq.pdes	laplace	laplaces-equation	Laplace’s equation	Laplace's equation	The edges of a plate are held at fixed temperatures, and the inside settles.
+diffeq.pdes	burgers	burgers-equation	Burgers’ equation	Burgers' equation	A wave catches up with itself and steepens into a shock.
+diffeq.pdes	string	vibrating-string	Vibrating string	String vibration	A plucked string, taken apart into the notes it’s made of.
+diffeq.pdes	grayscott	reaction-diffusion	Gray–Scott reaction–diffusion	Reaction–diffusion system	Two chemicals react and spread. The spots grow and divide like cells.
+diffeq.pdes	fhn	spiral-waves	Spiral waves in heart muscle	FitzHugh–Nagumo model	The FitzHugh–Nagumo equations: spirals like the ones in an arrhythmia.
+statmech.montecarlo	pi	monte-carlo-pi	Pi by throwing darts	Monte Carlo method	Count the darts inside the circle. Four times their share is close to pi.
+statmech.montecarlo	buffon	buffons-needle	Buffon’s needle	Buffon's needle problem	Drop needles on floorboards, count the ones that cross a line, and out comes pi.
+statmech.montecarlo	integrate	monte-carlo-integration	Monte Carlo integration	Monte Carlo integration	Random points under a curve, counted for its area.
+statmech.montecarlo	galton	galton-board	Galton board	Galton board	Balls bounce left or right at each pin and pile into a bell curve.

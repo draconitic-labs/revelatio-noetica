@@ -1,11 +1,9 @@
 mod app;
-mod atlas;
-mod engine;
 mod mathimg;
-mod modules;
 mod session;
-mod theme;
 mod widgets;
+
+use revelatio_noetica::{atlas, engine, modules, theme};
 
 use std::path::PathBuf;
 
@@ -58,6 +56,14 @@ fn parse_size(s: &str) -> (u32, u32) {
     (w, h)
 }
 
+/// `--stroke 2.4` draws lines and points 2.4 times as thick, for large pictures.
+fn stroke_scale(args: &[String]) -> f32 {
+    flag(args, "--stroke")
+        .and_then(|v| v.parse().ok())
+        .filter(|v: &f32| v.is_finite())
+        .map_or(1.0, |v| v.clamp(0.1, 20.0))
+}
+
 fn headless_engine() -> anyhow::Result<Engine> {
     let gpu = GpuContext::headless()?;
     Ok(Engine::new(gpu, modules::all()))
@@ -88,6 +94,11 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             }
             Ok(())
         }
+        "--catalog" => {
+            let e = headless_engine()?;
+            println!("{}", serde_json::to_string_pretty(&atlas::catalog(&e.modules))?);
+            Ok(())
+        }
         "--export" => {
             let which = args.get(1).map(String::as_str).unwrap_or("all");
             let (w, h) = parse_size(&flag(args, "--size").unwrap_or_default());
@@ -95,6 +106,7 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             let out = PathBuf::from(flag(args, "--out").unwrap_or_else(|| "exports".into()));
             let mode_sel: Option<usize> = flag(args, "--mode").and_then(|v| v.parse().ok());
             let mut e = headless_engine()?;
+            e.stroke = stroke_scale(args);
             let ids: Vec<(usize, String)> = (0..e.modules.len())
                 .map(|i| (i, e.modules[i].info().id.to_string()))
                 .filter(|(_, id)| which == "all" || id == which)
@@ -128,6 +140,7 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
                 flag(args, "--out").unwrap_or_else(|| format!("exports/frames_{which}")),
             );
             let mut e = headless_engine()?;
+            e.stroke = stroke_scale(args);
             let idx = (0..e.modules.len())
                 .find(|&i| e.modules[i].info().id == which)
                 .ok_or_else(|| anyhow::anyhow!("unknown module '{which}' (try --list)"))?;
@@ -136,9 +149,52 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             println!("wrote {n} frames to {}", out.display());
             Ok(())
         }
+        "--film" => {
+            // Raw RGBA frames of a scene on standard output, for ffmpeg to encode.
+            let path = PathBuf::from(args.get(1).cloned().unwrap_or_default());
+            let number = |name: &str, or: f64| -> f64 {
+                flag(args, name).and_then(|v| v.parse().ok()).unwrap_or(or)
+            };
+            let (w, h) = parse_size(&flag(args, "--size").unwrap_or_default());
+            let (n, dt) = (number("--n", 360.0) as usize, number("--dt", 1.0 / 30.0));
+            let mut e = headless_engine()?;
+            e.stroke = stroke_scale(args);
+            e.load_scene(&path)?;
+            let from = e.timeline.t;
+            e.timeline.t = 0.0;
+            e.timeline.span = f64::MAX;
+            e.timeline.playing = true;
+            // Simulations have to live through the time before the first frame. Speed is
+            // applied by `tick`, so a scene at half speed takes twice the frames.
+            while e.timeline.t + 1e-9 < from {
+                let step = (from - e.timeline.t).min(1.0 / 60.0 * e.timeline.speed);
+                e.tick(step / e.timeline.speed);
+            }
+            let spin = number("--spin", 0.0) as f32;
+            let view = e.focused();
+            let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+            for i in 0..n {
+                if i > 0 {
+                    // Small steps, as on screen, whatever the film's own rate.
+                    let steps = (dt * 60.0).ceil().max(1.0);
+                    for _ in 0..steps as usize {
+                        e.tick(dt / steps);
+                    }
+                }
+                if spin != 0.0 {
+                    let cam = e.camera(view.module, view.mode);
+                    if let engine::camera::CamKind::Orbit { yaw, .. } = &mut cam.kind {
+                        *yaw += if i > 0 { spin * dt as f32 } else { 0.0 };
+                    }
+                }
+                std::io::Write::write_all(&mut out, &e.render_still(view, w, h)?)?;
+            }
+            Ok(())
+        }
         "--scene" => {
             let path = PathBuf::from(args.get(1).cloned().unwrap_or_default());
             let mut e = headless_engine()?;
+            e.stroke = stroke_scale(args);
             e.load_scene(&path)?;
             let (w, h) = parse_size(&flag(args, "--size").unwrap_or_default());
             let out = PathBuf::from(flag(args, "--out").unwrap_or_else(|| "exports/scene.png".into()));
@@ -150,7 +206,7 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             Ok(())
         }
         other => anyhow::bail!(
-            "unknown command '{other}'. Usage:\n  revelatio                      launch the atlas\n  revelatio <file.scene.json>    launch at a saved scene\n  revelatio '<revelatio:scene?...>'  launch at a copied scene link\n  revelatio --list               list modules & representations\n  revelatio --export <id|all> [--mode N] [--size WxH] [--t sec] [--out dir]\n  revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--size WxH] [--out dir]\n  revelatio --scene <file.json> [--size WxH] [--out png]"
+            "unknown command '{other}'. Usage:\n  revelatio                      launch the atlas\n  revelatio <file.scene.json>    launch at a saved scene\n  revelatio '<revelatio:scene?...>'  launch at a copied scene link\n  revelatio --list               list modules & representations\n  revelatio --export <id|all> [--mode N] [--size WxH] [--t sec] [--out dir]\n  revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--size WxH] [--out dir]\n  revelatio --scene <file.json> [--size WxH] [--out png]\n  revelatio --film <file.json> [--size WxH] [--n frames] [--dt sec] [--spin rad/s]   raw RGBA to stdout\n  revelatio --catalog            everything written about the atlas, as JSON"
         ),
     }
 }

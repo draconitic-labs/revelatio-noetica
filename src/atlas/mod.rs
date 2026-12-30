@@ -1,11 +1,14 @@
 //! The atlas as data: how chambers group, connect, and read. Pure tables and
 //! logic with no GPU or UI, checked by tests against the real modules.
 
+pub mod catalog;
 pub mod guides;
 pub mod links;
 pub mod presets;
 pub mod search;
 pub mod trails;
+
+pub use catalog::catalog;
 
 /// A shelf of the atlas: related chambers shown together.
 pub struct Domain {

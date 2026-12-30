@@ -329,9 +329,9 @@ impl ConceptModule for HydrogenSanctum {
 
     fn modes(&self) -> Vec<RenderMode> {
         vec![
-            RenderMode::orbit("cloud", "Amplitude Cloud", "Volumetric |\u{03C8}|\u{00B2}, hue = arg \u{03C8} (turns m times about the axis)", 42.0, 0.25, 0.6),
+            RenderMode::orbit("cloud", "Amplitude Cloud", "Volumetric |\u{03C8}|\u{00B2}, hue = arg \u{03C8} (turns m times about the axis)", 64.0, 0.25, 0.6),
             RenderMode::orbit("walkers", "Electron Cloud (Trembling)", "24,000 Metropolis walkers, always moving; their long-run density is |\u{03C8}|\u{00B2}", 42.0, 0.25, 0.6),
-            RenderMode::orbit("nodal", "Nodal Chambers", "Sign of R(r)P(cos \u{03B8}), \u{03C8} without its phase: gold against indigo, dark node walls between", 42.0, 0.25, 0.6),
+            RenderMode::orbit("nodal", "Nodal Chambers", "Sign of R(r)P(cos \u{03B8}), \u{03C8} without its phase: gold against indigo, dark node walls between", 64.0, 0.25, 0.6),
             RenderMode::plane("radial", "Radial Distribution", "P(r) = r\u{00B2}R\u{2099}\u{2113}\u{00B2}(r): shells, nodes, and \u{27E8}r\u{27E9}", 14.0)
                 .look_at(16.0, 9.0, 0.0),
             RenderMode::orbit("sample", "Born Accumulation", "Measurements pile up one by one into the orbital", 42.0, 0.25, 0.6),

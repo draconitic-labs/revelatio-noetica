@@ -5,10 +5,12 @@ use std::path::Path;
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Value};
 
+#[cfg(not(target_arch = "wasm32"))]
 use super::gpu::ViewTarget;
 use super::module::{Engine, ViewRef, MAX_PANES};
 use super::timeline::LoopMode;
 
+#[cfg(not(target_arch = "wasm32"))]
 pub fn save_png(path: &Path, w: u32, h: u32, rgba: &[u8]) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)
@@ -20,6 +22,7 @@ pub fn save_png(path: &Path, w: u32, h: u32, rgba: &[u8]) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl Engine {
     /// Render one view offscreen at (w, h).
     pub fn render_still(&mut self, view: ViewRef, w: u32, h: u32) -> Result<Vec<u8>> {
@@ -85,7 +88,9 @@ impl Engine {
         }
         Ok(())
     }
+}
 
+impl Engine {
     /// The whole scene: what is open, the time, every open chamber's
     /// parameters, and every open camera. Version 1 readers still find
     /// `module`, `modes`, and `params` for the focused chamber.

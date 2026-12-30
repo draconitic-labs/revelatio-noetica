@@ -258,9 +258,9 @@ impl ConceptModule for DynamicsHall {
                 "fan",
                 "Double-Pendulum Fan",
                 "150 pendulums, neighbours \u{03B4}\u{2080} apart: the butterfly in slow motion",
-                2.7,
+                2.3,
             )
-            .look_at(0.0, -0.6, 0.0),
+            .look_at(0.0, 0.45, 0.0),
             RenderMode::plane(
                 "wave",
                 "The Infinite Pendulum Wave",

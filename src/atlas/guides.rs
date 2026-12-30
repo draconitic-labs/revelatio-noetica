@@ -340,8 +340,8 @@ ViewGuide {
 ViewGuide {
     module: "topology.knots",
     view: "diagram",
-    read: "Each curve is flattened to its (x, y) shadow, with z as depth and hue set by position along it. A strand is cut where a higher-z strand crosses it in the shadow, so every gap marks a real undercrossing.",
-    try_this: "With Trefoil selected, turn off \"Isotopy breathing\": this side-on shadow has more crossings than 3, the trefoil's crossing number.",
+    read: "Each knot is flattened to its shadow, seen down the axis it winds around, with hue set by position along it. A strand is cut where another passes above it, so every gap marks a real undercrossing.",
+    try_this: "Step through the knots and count the gaps: 3, 5, 8 and 4. No drawing of these knots has fewer; that smallest count is a knot's crossing number.",
     params: &["knot", "breathe"],
 },
 ViewGuide {

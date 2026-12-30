@@ -172,7 +172,7 @@ impl ConceptModule for LinearAtelier {
                 "svd",
                 "SVD Stage",
                 "A = U \u{03A3} V\u{1D40}: rotate, stretch, rotate",
-                3.0,
+                2.0,
             ),
         ]
     }

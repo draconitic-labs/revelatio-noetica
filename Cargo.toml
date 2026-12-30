@@ -6,27 +6,47 @@ description = "Revelatio Noetica — A Living Atlas of Mathematics and Natural P
 license = "MIT"
 publish = false
 
+[lib]
+name = "revelatio_noetica"
+
 [[bin]]
 name = "revelatio"
 path = "src/main.rs"
 
 [dependencies]
-eframe = { version = "0.32", default-features = false, features = ["wgpu", "default_fonts", "wayland", "x11"] }
 egui = "0.32"
 wgpu = "25"
 glam = { version = "0.30", features = ["bytemuck"] }
 bytemuck = { version = "1", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
-image = { version = "0.25", default-features = false, features = ["png"] }
 anyhow = "1"
-pollster = "1.0"
 log = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.32", default-features = false, features = ["wgpu", "default_fonts", "wayland", "x11"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+pollster = "1.0"
 env_logger = "0.11"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { version = "25", features = ["webgl"] }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+console_error_panic_hook = "0.1"
 
 [profile.release]
 opt-level = 3
 lto = "thin"
+
+# The browser build: `scripts/build-web.sh`.
+[profile.web]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
 
 [profile.dev]
 opt-level = 1

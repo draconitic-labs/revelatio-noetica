@@ -52,7 +52,10 @@ pub fn run(initial_scene: Option<Value>) -> anyhow::Result<()> {
                 .wgpu_render_state
                 .clone()
                 .ok_or_else(|| anyhow::anyhow!("the wgpu renderer did not start"))?;
-            let gpu = GpuContext::from_eframe(&rs);
+            let gpu = GpuContext {
+                device: rs.device.clone(),
+                queue: rs.queue.clone(),
+            };
             let engine = Engine::new(gpu, modules::all());
             Ok(Box::new(AtlasApp::new(engine, rs, initial_scene)))
         }),
