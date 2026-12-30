@@ -8,7 +8,7 @@ use revelatio_noetica::{atlas, engine, modules, theme};
 use std::path::PathBuf;
 
 use engine::gpu::GpuContext;
-use engine::module::{Engine, ViewRef};
+use engine::module::{Engine, PointerEvent, ViewRef};
 
 fn main() {
     env_logger::init();
@@ -172,8 +172,14 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             }
             let spin = number("--spin", 0.0) as f32;
             let view = e.focused();
+            let motion = Motion::new(
+                &flag(args, "--move").unwrap_or_default(),
+                number("--over", n as f64 * dt),
+                *e.camera(view.module, view.mode),
+            );
             let mut out = std::io::BufWriter::new(std::io::stdout().lock());
             for i in 0..n {
+                motion.apply(&mut e, view, i as f64 * dt);
                 if i > 0 {
                     // Small steps, as on screen, whatever the film's own rate.
                     let steps = (dt * 60.0).ceil().max(1.0);
@@ -206,7 +212,75 @@ fn run_cli(args: &[String]) -> anyhow::Result<()> {
             Ok(())
         }
         other => anyhow::bail!(
-            "unknown command '{other}'. Usage:\n  revelatio                      launch the atlas\n  revelatio <file.scene.json>    launch at a saved scene\n  revelatio '<revelatio:scene?...>'  launch at a copied scene link\n  revelatio --list               list modules & representations\n  revelatio --export <id|all> [--mode N] [--size WxH] [--t sec] [--out dir]\n  revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--size WxH] [--out dir]\n  revelatio --scene <file.json> [--size WxH] [--out png]\n  revelatio --film <file.json> [--size WxH] [--n frames] [--dt sec] [--spin rad/s]   raw RGBA to stdout\n  revelatio --catalog            everything written about the atlas, as JSON"
+            "unknown command '{other}'. Usage:\n  revelatio                      launch the atlas\n  revelatio <file.scene.json>    launch at a saved scene\n  revelatio '<revelatio:scene?...>'  launch at a copied scene link\n  revelatio --list               list modules & representations\n  revelatio --export <id|all> [--mode N] [--size WxH] [--t sec] [--out dir]\n  revelatio --frames <id> [--mode N] [--n 150] [--fps 30] [--size WxH] [--out dir]\n  revelatio --scene <file.json> [--size WxH] [--out png]\n  revelatio --film <file.json> [--size WxH] [--n frames] [--dt sec] [--spin rad/s] [--move 'key=lo~hi;key=a,b;zoom=x,y,factor;tip=rad;hold=x,y,r'] [--over sec]   raw RGBA to stdout\n  revelatio --catalog            everything written about the atlas, as JSON"
         ),
+    }
+}
+
+/// What moves during a film, coming back to where it began after `over` seconds.
+struct Motion {
+    moves: Vec<(String, Vec<f64>, bool)>,
+    over: f64,
+    from: engine::camera::Camera,
+}
+
+impl Motion {
+    /// `key=lo~hi` swings a control there and back, `key=a,b,c` takes its values in turn.
+    /// `zoom=x,y,factor` closes in on a point, `tip=angle` nods a solid view, and
+    /// `hold=x,y,radius` takes hold at a point and leads it round a circle.
+    fn new(text: &str, over: f64, from: engine::camera::Camera) -> Self {
+        let moves = text
+            .split(';')
+            .filter_map(|m| m.split_once('='))
+            .map(|(key, v)| {
+                let numbers = v.split([',', '~']).filter_map(|x| x.trim().parse().ok());
+                (key.trim().to_owned(), numbers.collect(), v.contains('~'))
+            })
+            .collect();
+        Self { moves, over, from }
+    }
+
+    fn apply(&self, e: &mut Engine, view: ViewRef, at: f64) {
+        use engine::camera::CamKind;
+        let u = (at / self.over).fract();
+        let (sin, cos) = (u * std::f64::consts::TAU).sin_cos();
+        let there = 0.5 - 0.5 * cos;
+        for (key, v, swing) in &self.moves {
+            match (key.as_str(), v.as_slice()) {
+                ("zoom", &[x, y, factor]) => {
+                    let k = factor.powf(-there) as f32;
+                    let p = glam::vec3(x as f32, y as f32, self.from.target.z);
+                    let cam = e.camera(view.module, view.mode);
+                    cam.target = p + (self.from.target - p) * k;
+                    if let CamKind::Plane { half_h } = self.from.kind {
+                        cam.kind = CamKind::Plane { half_h: half_h * k };
+                    }
+                }
+                ("tip", &[angle]) => {
+                    if let (CamKind::Orbit { pitch, .. }, CamKind::Orbit { pitch: now, .. }) =
+                        (self.from.kind, &mut e.camera(view.module, view.mode).kind)
+                    {
+                        *now = pitch + (angle * sin) as f32;
+                    }
+                }
+                ("hold", &[x, y, r]) => {
+                    let p = glam::vec2((x + r * sin) as f32, (y + r * (1.0 - cos)) as f32);
+                    let module = &mut e.modules[view.module];
+                    if at == 0.0 {
+                        module.pointer(view.mode, PointerEvent::Down(p));
+                    }
+                    module.pointer(view.mode, PointerEvent::Drag(p));
+                }
+                (key, &[lo, hi]) if *swing => {
+                    let v = lo + (hi - lo) * there;
+                    e.modules[view.module].params().set_number(key, v);
+                }
+                (key, v) if !v.is_empty() => {
+                    let v = v[(u * v.len() as f64) as usize % v.len()];
+                    e.modules[view.module].params().set_number(key, v);
+                }
+                _ => {}
+            }
+        }
     }
 }

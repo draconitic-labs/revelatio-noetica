@@ -220,6 +220,18 @@ impl Params {
         }
     }
 
+    /// Set a control from a number, whatever its kind. False if there is no such control.
+    pub fn set_number(&mut self, key: &str, v: f64) -> bool {
+        let value = match self.get(key) {
+            Some(PValue::F(_)) => PValue::F(v),
+            Some(PValue::I(_)) => PValue::I(v.round() as i64),
+            Some(PValue::B(_)) => PValue::B(v != 0.0),
+            Some(PValue::C(_)) => PValue::C(v.max(0.0) as usize),
+            None => return false,
+        };
+        self.set(key, value)
+    }
+
     /// Move a slider to a position within its range, in 0..=1.
     pub fn set_fraction(&mut self, key: &str, f: f64) {
         let Some(&i) = self.index.get(key) else {
