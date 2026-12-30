@@ -192,3 +192,24 @@ textarea { font: 13px/1.5 ui-monospace, monospace; resize: vertical; min-height:
 .plate { display: grid; gap: 8px; justify-items: center; padding: 14px 22px 18px; background: var(--veil); }
 .plate strong { font: 500 30px/1.15 var(--serif); color: var(--light); }
 .how { color: var(--moon); font-size: 15px; padding: 8px 14px; pointer-events: none; }
+
+/* A wall: nothing but the picture, its name and the way to take it along. */
+.wall, .wall body { height: 100%; overflow: hidden; cursor: none; }
+.wall.stir, .wall.stir body { cursor: auto; }
+.wall .live { position: fixed; inset: 0; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.wall .live.on { opacity: 1; pointer-events: auto; }
+.wall .plate { inset: auto auto 5vh 4vh; margin: 0; width: 23vw; max-width: none; justify-items: start; gap: 1.6vh; padding: 0; text-align: left; background: none; opacity: 0; transition: opacity 0.7s; }
+.wall .plate.right { inset: auto 4vh 5vh auto; }
+.wall .plate.on { opacity: 1; }
+.wall .plate svg { display: block; width: clamp(84px, 13vh, 290px); fill: var(--moon); }
+.wall .plate path { fill: #000; }
+.wall .plate p { margin: 0; text-shadow: 0 0 1vh #000, 0 0 3vh #000; }
+.wall .plate strong { display: block; font-size: clamp(24px, 4.4vh, 100px); text-wrap: balance; }
+.wall .plate span { display: block; padding-top: 0.8vh; font-size: clamp(14px, 1.9vh, 42px); line-height: 1.4; color: var(--moon); }
+.wall .formula { padding: 0; margin: 0; font-size: clamp(12px, 1.9vh, 40px); color: var(--dusk); text-shadow: 0 0 1vh #000, 0 0 3vh #000; white-space: nowrap; }
+.wall .formula:empty { display: none; }
+.wall .formula math { display: inline math; }
+.wall .full { position: fixed; top: 3vh; right: 3vh; opacity: 0; transition: opacity 0.3s; }
+.wall.stir .full, .wall .full:focus-visible { opacity: 1; }
+.wall:fullscreen .full { display: none; }
+@media (max-aspect-ratio: 1) { .wall .plate, .wall .plate.right { inset: auto 20px 28px; width: auto; } }

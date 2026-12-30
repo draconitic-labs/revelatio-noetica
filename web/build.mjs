@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { qr } from './qr.mjs';
 import { atlas, chambers, curl, esc, find, mood, slugify, views } from './atlas.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -50,12 +51,12 @@ const media = (slug, ext) => {
 const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-28FS0FH5CG"></script>
 <script src="/google-analytics.js?v=20260713-site"></script>`;
 
-function page({ path, title, line, body, script, mood = '', head = '', image, room = false }) {
+function page({ path, title, line, body, script, mood = '', head = '', image, room = '' }) {
   // The front page also answers without its last slash, where a relative link would go astray.
   const up = path ? '../'.repeat(path.split('/').length - 1) || './' : root;
   const url = `${SITE}/${path}`;
   return `<!doctype html>
-<html lang="en"${mood || room ? ` class="${room ? 'walk' : mood}"` : ''}>
+<html lang="en"${mood || room ? ` class="${room || mood}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -77,7 +78,7 @@ ${analytics}${path ? '' : '\n<script src="/next-door.js" defer></script>'}
 </head>
 <body${path && !path.includes('/') ? ` data-slug="${path}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">${path && `<a class="home" href="${up}">Revelatio Noetica</a>`}<nav aria-label="Atlas"><a href="${up}#views">Views</a><a href="${up}walk">Walk</a><a href="${up}#paths">Paths</a><a href="${up}#program">Keep it</a></nav></header>
+${room === 'wall' ? '' : `<header class="wrap top">${path && `<a class="home" href="${up}">Revelatio Noetica</a>`}<nav aria-label="Atlas"><a href="${up}#views">Views</a><a href="${up}walk">Walk</a><a href="${up}#paths">Paths</a><a href="${up}#program">Keep it</a></nav></header>`}
 ${body}
 ${room ? '' : `<footer class="foot"><div class="wrap"><a href="/">Draconitic</a><a href="${CODE}">Source, MIT licence</a><span>Pictures and films: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, credit “Revelatio Noetica, draconitic.com/revelatio”</span><a href="mailto:support@draconitic.com">support@draconitic.com</a></div></footer>`}
 </body>
@@ -195,7 +196,7 @@ writeFileSync(join(out, 'index.html'), page({
 <div class="hall ${mood(hero.chamber)}"><div class="words"><h1>Revelatio Noetica</h1><p>114 live pictures of mathematics and physics. Drag them, change them, put them on your own page.</p><form class="find" role="search"><input type="search" name="q" placeholder="Lorenz, eigenvectors, pi…" aria-label="Find a view" autocomplete="off"></form><div class="take"><a class="button" href="${root}walk">Walk through all of them</a></div></div>${live(hero, root)}</div>
 <div id="views"><p class="wrap none" hidden>Nothing by that name.</p>${shelves.join('')}</div>
 <section class="wrap shelf walks" id="paths"><h2>Paths</h2><ul class="paths">${paths.map((t) => `<li><a href="${root}paths/${t.slug}"><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`).join('')}</ul></section>
-<section class="wrap shelf" id="program"><h2>Keep it</h2><div class="said"><section><h3>In one file</h3><p>All 114 on a single page, 2 MB. It opens in a browser with no internet, from a folder or a memory stick.</p><div class="take"><a class="button" href="${root}revelatio-noetica.html" download>Save the page</a></div></section><section><h3>As a program</h3><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section></div></section>
+<section class="wrap shelf" id="program"><h2>Keep it</h2><div class="said"><section><h3>In one file</h3><p>All 114 on a single page, 2 MB. It opens in a browser with no internet, from a folder or a memory stick.</p><div class="take"><a class="button" href="${root}revelatio-noetica.html" download>Save the page</a></div></section><section><h3>As a program</h3><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section><section><h3>On a wall</h3><p>One after another, full screen, each with a code that opens it on a phone. Leave it running in a hallway or a lobby.</p><div class="take"><a class="button" href="${root}screen">Start</a></div></section></div></section>
 <div class="wrap" data-next-door="revelatio"></div>
 </main>`,
 }));
@@ -208,11 +209,39 @@ const rooms = atlas.shelves.map((s) => ({
 const last = rooms.at(-1).chambers.at(-1).views;
 last.push(...last.splice(last.findIndex(([slug]) => slug === hero.slug), 1));
 writeFileSync(join(out, 'walk.html'), page({
-  path: 'walk', title: 'Walk through 114 moving pictures of mathematics', script: 'walk.js', image: media('walk', 'jpg') || media(hero.slug, 'jpg'), room: true,
+  path: 'walk', title: 'Walk through 114 moving pictures of mathematics', script: 'walk.js', image: media('walk', 'jpg') || media(hero.slug, 'jpg'), room: 'walk',
   line: 'A hall hung with 114 moving pictures of mathematics and physics. Walk through it, and step up to any of them.',
   head: `<script type="application/json" id="rooms">${JSON.stringify(rooms).replaceAll('<', '\\u003c')}</script>\n`,
   body: `<main id="main"><h1 class="skip">Walk through the atlas</h1><canvas tabindex="0" role="application" aria-label="A hall of pictures. Up and down arrows walk, space steps up to the nearest picture, left and right go to the next, Enter opens it."></canvas><p class="how"><span class="mouse">Scroll or use the arrow keys to walk. Drag to look round. Click a picture to step up to it.</span><span class="touch">Swipe down to walk, across to look round. Tap a picture to step up to it.</span></p><div class="plate" aria-live="polite" hidden><strong></strong><span></span><a class="button" href="./">Open it live</a></div></main>`,
 }));
 
-writeFileSync(join(out, 'sitemap.txt'), ['', 'walk', ...views.map((n) => n.slug), ...paths.map((t) => `paths/${t.slug}`)].map((p) => `${SITE}/${p}\n`).join(''));
+// The ones that hold a wall, from across a hallway.
+const WALL = `black-hole double-slit lorenz-attractor fourier-epicycles-drawing electric-field-lines spherical-harmonics
+three-body-problem domain-coloring golden-angle wave-equation knots ising-model times-table-cardioid mobius-transformation
+pendulum-wave riemann-sphere spiral-waves caustic gaussian-curvature double-pendulum hydrogen-orbitals riemann-zeta-function
+dipole-radiation chaos-game stokes-theorem julia-set buffons-needle energy-landscape reaction-diffusion torus-knot
+laplaces-equation butterfly-effect voronoi-diagram newton-fractal curved-space phase-portrait chladni-figures collatz-conjecture
+conformal-map wave-energy percolation electromagnetic-wave poincare-disk probability-current harmonics analytic-landscape
+galton-board hilbert-curve streamlines prime-spiral tautochrone game-of-life electron-cloud mandelbrot-set fourier-series
+matrix-transformation random-walk`.split(/\s+/);
+// Nobody can drag a wall.
+const WALL_LINES = {
+  'electric-field-lines': 'Lines run from the positive charges to the negative ones.',
+  'mandelbrot-set': 'Start at zero, square, add c, repeat. The points c that never fly off are black.',
+};
+const forWall = ({ slug, line }) => WALL_LINES[slug] ?? line.split(/(?<=[.?!]) /).filter((x) => !/\b(drag|click|press|slider|switch|list|set it|turn it|lower|raise|choose|pick)\b/i.test(x)).join(' ');
+const onWall = (n) => WALL.includes(n.slug);
+if (WALL.some((slug) => !views.some((n) => n.slug === slug))) throw new Error('WALL names a view that is not there');
+const wall = [...WALL.map((slug) => views.find((n) => n.slug === slug)), ...views.filter((n) => !onWall(n))].map((n) => ({
+  slug: n.slug, title: n.title, line: forWall(n), chamber: n.chamber.id, view: n.id, start: n.start, wall: onWall(n),
+  symbols: formulas.get(`${n.chamber.id}/${n.id}`)[0] ?? '', code: qr(`${SITE}/${n.slug}`),
+}));
+writeFileSync(join(out, 'screen.html'), page({
+  path: 'screen', title: 'Mathematics for a wall: live, full screen, one after another', script: 'screen.js', image: media(hero.slug, 'jpg'), room: 'wall',
+  line: 'Live mathematics for a hallway, a lobby or a classroom wall. Each picture carries a code that opens it on a phone.',
+  head: `<script type="application/json" id="views">${JSON.stringify({ views: wall, paths: Object.fromEntries(paths.map((t) => [t.slug, t.steps.map((x) => find(x.chamber, x.view).slug)])) }).replaceAll('<', '\\u003c')}</script>\n`,
+  body: `<main id="main" class="wall"><h1 class="skip">Mathematics for a wall</h1><div class="live"></div><div class="live"></div><div class="plate"><a href="./"><svg viewBox="-3 -3 39 39" role="img" aria-label="Code that opens this picture"><rect x="-3" y="-3" width="39" height="39" rx="2"/><path/></svg></a><p><strong></strong><span></span></p><div class="formula"></div></div><button class="full" type="button">Full screen</button></main>`,
+}));
+
+writeFileSync(join(out, 'sitemap.txt'), ['', 'walk', 'screen', ...views.map((n) => n.slug), ...paths.map((t) => `paths/${t.slug}`)].map((p) => `${SITE}/${p}\n`).join(''));
 console.log(`${views.length} views, ${paths.length} paths, ${v}`);
