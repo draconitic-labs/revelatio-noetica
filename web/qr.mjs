@@ -1,4 +1,4 @@
-// A QR code (version 4, level L: up to 78 bytes) as one SVG path in a 33 by 33 square.
+// A QR code (version 4, level L: up to 78 bytes) as one SVG path of strokes in a 33 by 33 square.
 const SIZE = 33;
 const DATA = 80;
 const CHECK = 20;
@@ -65,5 +65,6 @@ export function qr(text) {
       }
     }
   }
-  return on.flatMap((row, y) => row.map((v, x) => (v ? `M${x} ${y}h1v1h-1z` : ''))).join('');
+  // One stroke along each run of dark squares.
+  return on.map((row, y) => [...row.map(Number).join('').matchAll(/1+/g)].map((run) => `M${run.index} ${y}h${run[0].length}`).join('')).join('');
 }

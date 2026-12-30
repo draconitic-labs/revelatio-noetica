@@ -166,16 +166,16 @@ impl KnotReliquary {
             let path: Vec<Vec3> = (0..=n)
                 .map(|i| knot_pt(k, comp, i as f32 / n as f32, breathe))
                 .collect();
-            let d = MeshData::tube(&path, radius, 14, |i| {
+            let d = MeshData::tube(&path, radius, 28, |i| {
                 let s = i as f32 / n as f32;
                 let mut c = phase_color(s * std::f32::consts::TAU + comp as f32 * 2.5);
-                c[0] = c[0] * 0.8 + 0.12;
-                c[1] = c[1] * 0.8 + 0.10;
-                c[2] = c[2] * 0.8 + 0.14;
+                c[0] = c[0] * 0.55 + 0.04;
+                c[1] = c[1] * 0.55 + 0.03;
+                c[2] = c[2] * 0.55 + 0.05;
                 c
             });
             let mut m = d.upload(gpu, &bgl);
-            m.set_model(gpu, Mat4::IDENTITY, [1.0; 4], [0.0, 0.55, 1.0, 0.0]);
+            m.set_model(gpu, Mat4::IDENTITY, [1.0; 4], [0.0, 0.18, 1.0, 0.0]);
             self.tubes.push(m);
         }
         // Gauss linking integral for two-component links.
@@ -291,7 +291,7 @@ impl ConceptModule for KnotReliquary {
                         gpu,
                         Mat4::from_rotation_y(spin),
                         [1.0; 4],
-                        [0.0, 0.55, 1.0, 0.0],
+                        [0.0, 0.18, 1.0, 0.0],
                     );
                     scene.meshes.push(m.clone());
                 }

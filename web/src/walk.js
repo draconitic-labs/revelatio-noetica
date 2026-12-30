@@ -156,6 +156,7 @@ const scale = (v, k) => v.map((x) => x * k);
 async function bring(p) {
   p.asked = true;
   const image = new Image();
+  image.fetchPriority = Math.abs(p.s - me.to - 4) < 12 ? 'high' : 'low';
   image.src = `./media/${p.slug}-s.webp${version}`;
   try {
     await image.decode();
@@ -170,7 +171,7 @@ async function bring(p) {
   const top = Math.max(...mean, 0.02);
   p.glow = mean.map((v) => (v / top) * 0.5 + 0.12);
   p.tex = texture(image, true);
-  p.shown = 0;
+  p.since = performance.now();
 }
 
 function cast(near) {
@@ -240,6 +241,7 @@ canvas.addEventListener('wheel', (e) => {
 
 let grip;
 canvas.addEventListener('pointerdown', (e) => {
+  document.body.classList.toggle('by-touch', e.pointerType === 'touch');
   grip = { x: e.clientX, y: e.clientY, far: 0 };
   canvas.setPointerCapture(e.pointerId);
 });
@@ -295,14 +297,25 @@ function hit(e) {
 const near = (a, b, k, dt) => b + (a - b) * Math.exp(-k * dt);
 const turnTo = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));
 let last = 0;
+let pace = 16;
+let ease = 0;
+let settle = 0;
+let lettered = false;
 let named;
 let yaw = bend(0);
 
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min((now - last) / 1000, 0.1);
+  const took = now - last;
+  const dt = Math.min(took / 1000, 0.25);
   last = now;
-  const dots = Math.min(devicePixelRatio || 1, 2);
+  // A machine that can't keep up gets fewer dots and fewer films.
+  pace += (Math.min(took, 120) - pace) * 0.12;
+  if (pace > 42 && ease < 3 && now > settle) {
+    ease++;
+    settle = now + 1200;
+  }
+  const dots = Math.min(devicePixelRatio || 1, 2) * [1, 0.75, 0.6, 0.45][ease];
   const [w, h] = [Math.round(canvas.clientWidth * dots), Math.round(canvas.clientHeight * dots)];
   if (!w || !h) return;
   if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h];
@@ -358,13 +371,13 @@ function frame(now) {
   }
   if (!calm) {
     const close = seen.filter((p) => p.tex && Math.abs(p.s - me.s - 4) < 16).sort((a, b) => Math.abs(a.s - me.s - 3) - Math.abs(b.s - me.s - 3));
-    cast(new Set(me.facing ? [me.facing] : close.slice(0, 5)));
+    cast(new Set(me.facing ? [me.facing] : close.slice(0, [5, 3, 2, 1][ease])));
   }
 
   gl.disable(gl.BLEND);
   for (const p of seen) {
     if (!p.tex) continue;
-    p.shown = Math.min(1, p.shown + dt * 1.6);
+    p.shown = calm ? 1 : Math.min(1, (now - p.since) / 500);
     if (p.film && p.film.readyState >= 2) {
       p.moving ??= texture(null, false);
       gl.bindTexture(gl.TEXTURE_2D, p.moving);
@@ -380,12 +393,13 @@ function frame(now) {
     quad(1, p.tex, [p.at[0], -p.at[1], p.at[2]], scale(p.right, (WIDE / 2) * b), [0, (-TALL / 2) * b, 0], [0.75 * k, 0.75 * k, 0.75 * k, 1], 1.6);
     quad(3, null, [p.at[0] + p.face[0] * 0.9, 0, p.at[2] + p.face[2] * 0.9], scale(p.right, 4.4 * b), scale(p.face, 3 * b), [...p.glow, 0.2 * k]);
     quad(3, null, [p.at[0] - p.face[0] * 0.06, p.at[1], p.at[2] - p.face[2] * 0.06], scale(p.right, 4.4 * b), [0, 3 * b, 0], [...p.glow, 0.22 * k]);
+    if (!lettered) continue;
     p.name ??= words(p.title, 0.3);
     const wide = Math.min(p.name.wide / 2, WIDE / 2);
     quad(2, p.name.tex, [p.at[0], p.at[1] - (TALL / 2) * b - 0.22, p.at[2]], scale(p.right, wide), [0, p.name.tall / 2, 0], [0.78, 0.77, 0.74, p === me.facing ? k * (1 - me.near) : k]);
   }
   // Names of rooms and chambers are set into the floor, to be read on the way in.
-  for (const g of signs) {
+  for (const g of lettered ? signs : []) {
     if (g.s < me.s - 6 || g.s > me.s + 48) continue;
     g.word ??= words(g.text, g.size);
     const [sx, sz, sa] = point(g.s);
@@ -409,13 +423,13 @@ function frame(now) {
   document.querySelector('.how').hidden = !!me.facing || me.s > 12;
 }
 
-document.fonts.load('500 88px "Cormorant Garamond"').finally(() => {
-  if (from >= 0) {
-    me.s = pictures[from].s - 8;
-    face(pictures[from]);
-  } else if (!calm) me.to = 5;
-  requestAnimationFrame((t) => {
-    last = t;
-    frame(t);
-  });
+document.fonts.load('500 88px "Cormorant Garamond"').finally(() => (lettered = true));
+if (from >= 0) {
+  me.s = pictures[from].s - 8;
+  face(pictures[from]);
+} else if (!calm) me.to = 5;
+requestAnimationFrame((t) => {
+  last = t - 16;
+  settle = t + 800;
+  frame(t);
 });

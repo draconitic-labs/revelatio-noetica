@@ -14,7 +14,7 @@ const out = process.argv[2] ?? join(here, 'dist');
 const katex = createRequire(process.env.KATEX_FROM ?? import.meta.url)('katex');
 const SITE = 'https://draconitic.com/revelatio';
 const CODE = 'https://github.com/draconitic-labs/revelatio-noetica';
-const RELEASE = '0.1.0';
+const RELEASE = '0.2.0';
 
 // Browsers draw bold and blackboard letters only from their own code points, and set no space after sin or ln.
 const letter = (big, small) => (c) => String.fromCodePoint(c >= 'a' ? small + c.charCodeAt() - 97 : big + c.charCodeAt() - 65);
@@ -196,7 +196,7 @@ writeFileSync(join(out, 'index.html'), page({
 <div class="hall ${mood(hero.chamber)}"><div class="words"><h1>Revelatio Noetica</h1><p>114 live pictures of mathematics and physics. Drag them, change them, put them on your own page.</p><form class="find" role="search"><input type="search" name="q" placeholder="Lorenz, eigenvectors, pi…" aria-label="Find a view" autocomplete="off"></form><div class="take"><a class="button" href="${root}walk">Walk through all of them</a></div></div>${live(hero, root)}</div>
 <div id="views"><p class="wrap none" hidden>Nothing by that name.</p>${shelves.join('')}</div>
 <section class="wrap shelf walks" id="paths"><h2>Paths</h2><ul class="paths">${paths.map((t) => `<li><a href="${root}paths/${t.slug}"><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`).join('')}</ul></section>
-<section class="wrap shelf" id="program"><h2>Keep it</h2><div class="said"><section><h3>In one file</h3><p>All 114 on a single page, 2 MB. It opens in a browser with no internet, from a folder or a memory stick.</p><div class="take"><a class="button" href="${root}revelatio-noetica.html" download>Save the page</a></div></section><section><h3>As a program</h3><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section><section><h3>On a wall</h3><p>One after another, full screen, each with a code that opens it on a phone. Leave it running in a hallway or a lobby.</p><div class="take"><a class="button" href="${root}screen">Start</a></div></section></div></section>
+<section class="wrap shelf" id="program"><h2>Keep it</h2><div class="said"><section><h3>In one file</h3><p>All 114 on a single page, 2 MB. It opens in a browser with no internet, from a folder or a memory stick.</p><div class="take"><a class="button" href="${root}revelatio-noetica.html" download>Save the page</a></div></section><section><h3>As a program</h3><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section><section><h3>On a wall</h3><p>One after another, full screen, each with a code that opens it on a phone. Leave it running in a hallway or a lobby.</p><div class="take"><a class="button" href="${root}screen">Start</a></div></section><section><h3>On paper</h3><p>Twelve posters to print. Point a phone at the code and the picture moves.</p><div class="take"><a class="button" href="${root}posters">Posters</a></div></section></div></section>
 <div class="wrap" data-next-door="revelatio"></div>
 </main>`,
 }));
@@ -211,7 +211,7 @@ last.push(...last.splice(last.findIndex(([slug]) => slug === hero.slug), 1));
 writeFileSync(join(out, 'walk.html'), page({
   path: 'walk', title: 'Walk through 114 moving pictures of mathematics', script: 'walk.js', image: media('walk', 'jpg') || media(hero.slug, 'jpg'), room: 'walk',
   line: 'A hall hung with 114 moving pictures of mathematics and physics. Walk through it, and step up to any of them.',
-  head: `<script type="application/json" id="rooms">${JSON.stringify(rooms).replaceAll('<', '\\u003c')}</script>\n`,
+  head: rooms[0].chambers.flatMap((c) => c.views).slice(0, 5).map(([slug]) => `<link rel="preload" as="image" href="./${media(`${slug}-s`, 'webp').split('?')[0]}${v}">\n`).join('') + `<script type="application/json" id="rooms">${JSON.stringify(rooms).replaceAll('<', '\\u003c')}</script>\n`,
   body: `<main id="main"><h1 class="skip">Walk through the atlas</h1><canvas tabindex="0" role="application" aria-label="A hall of pictures. Up and down arrows walk, space steps up to the nearest picture, left and right go to the next, Enter opens it."></canvas><p class="how"><span class="mouse">Scroll or use the arrow keys to walk. Drag to look round. Click a picture to step up to it.</span><span class="touch">Swipe down to walk, across to look round. Tap a picture to step up to it.</span></p><div class="plate" aria-live="polite" hidden><strong></strong><span></span><a class="button" href="./">Open it live</a></div></main>`,
 }));
 
@@ -243,5 +243,13 @@ writeFileSync(join(out, 'screen.html'), page({
   body: `<main id="main" class="wall"><h1 class="skip">Mathematics for a wall</h1><div class="live"></div><div class="live"></div><div class="plate"><a href="./"><svg viewBox="-3 -3 39 39" role="img" aria-label="Code that opens this picture"><rect x="-3" y="-3" width="39" height="39" rx="2"/><path/></svg></a><p><strong></strong><span></span></p><div class="formula"></div></div><button class="full" type="button">Full screen</button></main>`,
 }));
 
-writeFileSync(join(out, 'sitemap.txt'), ['', 'walk', 'screen', ...views.map((n) => n.slug), ...paths.map((t) => `paths/${t.slug}`)].map((p) => `${SITE}/${p}\n`).join(''));
+const printed = [...readFileSync(join(here, 'names.tsv'), 'utf8').matchAll(/^[^\t]+\t[^\t]+\t([^\t]+)/gm)].map((m) => views.find((n) => n.slug === m[1])).filter((n) => media(`posters/${n.slug}`, 'pdf'));
+if (printed.length) writeFileSync(join(out, 'posters.html'), page({
+  path: 'posters', title: 'Mathematics and physics posters to print, free', script: 'index.js', image: media('posters', 'jpg') || media(hero.slug, 'jpg'),
+  line: 'Twelve posters of mathematics and physics to print. Point a phone at the code and the picture moves.',
+  body: `<main id="main" class="wrap"><div class="said"><div class="title"><h1>Posters</h1><p>Twelve to print, on Letter or A4. Point a phone at the code and the picture moves.</p><div class="take"><a class="button" href="${media('posters/all', 'pdf')}" download="revelatio-posters.pdf">All twelve</a></div></div></div>
+<div class="sheets">${printed.map((n) => `<a href="${media(`posters/${n.slug}`, 'pdf')}" download="${n.slug}.pdf"><img src="${media(`posters/${n.slug}`, 'webp')}" alt="Poster: ${esc(n.title)}" width="720" height="960" loading="lazy"></a>`).join('')}</div></main>`,
+}));
+
+writeFileSync(join(out, 'sitemap.txt'), ['', 'walk', 'screen', ...(printed.length ? ['posters'] : []), ...views.map((n) => n.slug), ...paths.map((t) => `paths/${t.slug}`)].map((p) => `${SITE}/${p}\n`).join(''));
 console.log(`${views.length} views, ${paths.length} paths, ${v}`);

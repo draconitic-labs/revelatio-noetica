@@ -148,6 +148,24 @@ impl FieldForge {
         e
     }
 
+    /// The line through `p`, followed until it lands on a charge or is well out
+    /// of the frame.
+    fn field_line(&self, mut p: Vec2, sign: f32) -> Vec<Vec2> {
+        let mut pts = vec![p];
+        while pts.len() < 1500 && p.length() < 9.0 {
+            let gaps = self.charges.iter().map(|&(c, _)| (p - c).length());
+            let near = gaps.fold(f32::MAX, f32::min);
+            if near < 0.085 {
+                break;
+            }
+            let h = sign * (0.1 * near).clamp(0.015, 0.12);
+            let half = p + self.efield(p).normalize_or_zero() * (h / 2.0);
+            p += self.efield(half).normalize_or_zero() * h;
+            pts.push(p);
+        }
+        pts
+    }
+
     fn advance_charges(&mut self, h: f32) {
         for (p, v, q, trail) in &mut self.cyc {
             for _ in 0..4 {
@@ -294,30 +312,11 @@ impl ConceptModule for FieldForge {
                         let n_lines = 14;
                         for k in 0..n_lines {
                             let a = k as f32 / n_lines as f32 * std::f32::consts::TAU;
-                            let mut p = c + Vec2::new(a.cos(), a.sin()) * 0.09;
-                            let mut pts = vec![Vec3::new(p.x, p.y, 0.02)];
-                            let dir_sign = q.signum();
-                            for _ in 0..340 {
-                                let e = self.efield(p);
-                                let el = e.length();
-                                if el < 1e-4 {
-                                    break;
-                                }
-                                p += e / el * 0.028 * dir_sign;
-                                pts.push(Vec3::new(p.x, p.y, 0.02));
-                                if p.length() > 5.4 {
-                                    break;
-                                }
-                                // Stop when swallowed by another charge.
-                                if self
-                                    .charges
-                                    .iter()
-                                    .any(|&(c2, _)| (p - c2).length() < 0.085)
-                                {
-                                    pts.push(Vec3::new(p.x, p.y, 0.02));
-                                    break;
-                                }
-                            }
+                            let pts: Vec<Vec3> = self
+                                .field_line(c + Vec2::new(a.cos(), a.sin()) * 0.09, q.signum())
+                                .iter()
+                                .map(|p| Vec3::new(p.x, p.y, 0.02))
+                                .collect();
                             let col = if q > 0.0 {
                                 with_alpha(GOLDE, 0.34)
                             } else {
@@ -510,7 +509,7 @@ impl ConceptModule for FieldForge {
     fn approx(&self, mode: usize) -> Option<&'static str> {
         match mode {
             0 => Some(
-                "Lines integrated by 340 Euler steps along E\u{0302}; potential exact per pixel.",
+                "Lines integrated by midpoint steps along E\u{0302}; potential exact per pixel.",
             ),
             1 => Some("Exact Hertzian-dipole field-line function; amplitude fade is display only."),
             2 => Some("Closed-form plane wave, in arbitrary units."),
@@ -583,6 +582,23 @@ mod tests {
             }
             let end = (v - drift).length();
             assert!((end - start).abs() < 0.05 * start, "{start} -> {end}");
+        }
+    }
+
+    #[test]
+    fn every_field_line_ends_on_a_charge_or_out_of_the_frame() {
+        let f = FieldForge::new();
+        for &(c, q) in &f.charges {
+            for k in 0..14 {
+                let a = k as f32 / 14.0 * std::f32::consts::TAU;
+                let line = f.field_line(c + Vec2::new(a.cos(), a.sin()) * 0.09, q.signum());
+                let end = *line.last().unwrap();
+                let landed = f
+                    .charges
+                    .iter()
+                    .any(|&(o, r)| r * q < 0.0 && (end - o).length() < 0.1);
+                assert!(landed || end.length() >= 9.0, "{end} after {}", line.len());
+            }
         }
     }
 
