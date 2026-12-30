@@ -318,7 +318,7 @@ Preset {
     module: "number.rotunda",
     name: "First zeta zero",
     view: Some("zeta"),
-    note: "t = 14.1347 at time 0; the 700-term sum still ends 1.6 units from the origin.",
+    note: "t = 14.1347 at time 0: ζ is 0 there, and the sum circles the origin.",
     values: &[("zeta_t", V::F(14.1347))],
 },
 Preset {

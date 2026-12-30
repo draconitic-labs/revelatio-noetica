@@ -3033,7 +3033,7 @@
         },
         {
           "name": "First zeta zero",
-          "note": "t = 14.1347 at time 0; the 700-term sum still ends 1.6 units from the origin.",
+          "note": "t = 14.1347 at time 0: ζ is 0 there, and the sum circles the origin.",
           "values": {
             "zeta_t": 14.1347
           },
@@ -3069,17 +3069,17 @@
           "try": "Turn off \"Sweep k with time\" and set \"Multiplier k\" to 3: the one-cusped cardioid at k = 2 becomes the two-cusped nephroid."
         },
         {
-          "desc": "Partial sums of Σ n^{−(½+it)} on the critical line",
+          "desc": "ζ(½ + it) as t climbs the critical line, through its zeros",
           "flat": true,
           "hint": null,
           "id": "zeta",
-          "method": "700-term partial sums; the true ζ adds the analytic continuation this walk only hints at.",
+          "method": "ζ by Euler–Maclaurin summation; each zero by bisection where Hardy's Z changes sign.",
           "name": "Zeta Walk",
           "params": [
             "zeta_t"
           ],
-          "read": "The coloured polyline joins successive partial sums of Σ n^(−½−it), n up to 700, recentred on its centroid, with t = start + 2 × time. The gold dot is the complex origin, the white dot the 700th sum, and a faint line joins them.",
-          "try": "Set \"Critical-line start t\" to 14.13 and scrub time to 0: this is ζ's first zero, yet the white dot stays well away from gold, because the series does not converge here."
+          "read": "A point climbs the critical line ½ + it, four units a second. The gold dots on it are zeros of ζ. The green curve is where ζ sends the point: at every gold dot it runs through the origin. The blue path adds the terms n^(−½−it) one by one, and ends up circling ζ(½ + it).",
+          "try": "Drag time until the white point sits on a gold dot: the curve is at the origin, and the blue path circles the point it set out from."
         },
         {
           "desc": "π(x) against x/ln x: chaos up close, law from afar",
@@ -4133,7 +4133,7 @@
       "kind": "related",
       "to": "complex.domain",
       "to_view": "dc",
-      "why": "The Riemann zeta function is a complex function. Its series does not converge on the critical line, so the walk there only hints at it."
+      "why": "The Riemann zeta function is a complex function. Coloured over the plane, a zero is a point where all the colours meet."
     },
     {
       "from": "analysis.taylor",

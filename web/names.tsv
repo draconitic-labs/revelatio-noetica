@@ -83,7 +83,7 @@ statmech.ensemble	perc	percolation	Percolation threshold	Percolation threshold	O
 statmech.ensemble	life	game-of-life	Conway’s Game of Life	Conway's Game of Life	Three rules, a random start, and what grows out of them.
 number.rotunda	ulam	ulam-spiral	Ulam spiral	Ulam spiral	40,000 whole numbers in a spiral. The primes line up on diagonals.
 number.rotunda	cardioid	times-table-cardioid	Times tables on a circle	Cardioid	Join each number to k times itself round a circle. Two gives a cardioid, three a nephroid.
-number.rotunda	zeta	riemann-zeta-function	Riemann zeta function	Riemann zeta function	The sum for zeta on the critical line, one step at a time.
+number.rotunda	zeta	riemann-zeta-function	Riemann zeta function	Riemann zeta function	Climb the critical line and watch the curve run through 0 at every zero.
 number.rotunda	staircase	prime-counting-function	Prime-counting function	Prime-counting function	How many primes there are below x, against x / ln x.
 number.rotunda	phyllo	golden-angle	Golden angle and sunflower seeds	Phyllotaxis	Each seed is turned 137.5° from the last. A quarter of a degree either way opens gaps.
 number.rotunda	collatz	collatz-conjecture	Collatz conjecture	Collatz conjecture	Halve the evens, triple the odds and add one. The paths grow like coral.
