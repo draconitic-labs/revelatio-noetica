@@ -21,18 +21,24 @@ let turn = 0;
 let busy = false;
 let next;
 
+// A long formula is set smaller to fit the margin, and left out when it would be too small to read.
+const fit = () => {
+  const symbols = plate.querySelector('div');
+  symbols.hidden = false;
+  symbols.style.fontSize = '';
+  const share = plate.clientWidth / (symbols.scrollWidth || 1);
+  if (share < 1) symbols.style.fontSize = `calc(${getComputedStyle(symbols).fontSize} * ${share})`;
+  symbols.hidden = share < 0.6;
+};
+addEventListener('resize', fit);
+document.fonts.ready.then(fit);
+
 function write(v) {
   plate.classList.toggle('right', at % 2 === 1);
   plate.querySelector('strong').textContent = v.title;
   plate.querySelector('span').textContent = v.line;
-  // A long formula is set smaller to fit the margin, and left out when it would be too small to read.
-  const symbols = plate.querySelector('div');
-  symbols.removeAttribute('hidden');
-  symbols.style.fontSize = '';
-  symbols.innerHTML = v.symbols;
-  const fit = plate.clientWidth / (symbols.scrollWidth || 1);
-  if (fit < 1) symbols.style.fontSize = `calc(${getComputedStyle(symbols).fontSize} * ${fit})`;
-  symbols.hidden = fit < 0.6;
+  plate.querySelector('div').innerHTML = v.symbols;
+  fit();
   plate.querySelector('path').setAttribute('d', v.code);
   plate.querySelector('a').href = './' + v.slug;
 }

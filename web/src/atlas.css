@@ -115,7 +115,8 @@ select, .find input, textarea { width: 100%; min-height: 40px; padding: 8px 12px
 .hint { font-size: 14px; color: var(--dusk); }
 .hint.hands { color: var(--accent); }
 .touch { display: none; }
-@media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
+@media (hover: none) and (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } }
+.by-touch .mouse { display: none; } .by-touch .touch { display: inline; }
 .said { display: grid; gap: 40px 64px; padding-top: 28px; }
 .said .title { display: grid; gap: 12px; }
 .said .title p:not(.hint) { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40em; }
@@ -151,6 +152,10 @@ textarea { font: 13px/1.5 ui-monospace, monospace; resize: vertical; min-height:
 }
 .find { width: min(100%, 440px); }
 .find input { min-height: 48px; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 28px; padding-top: 48px; }
+.sheets a { display: block; }
+.sheets img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.sheets a:hover img { border-color: var(--dusk); }
 .shelf { padding-top: 88px; display: grid; gap: 56px; }
 .shelf > h2 { font-size: clamp(36px, 4vw, 58px); }
 .chamber { display: grid; gap: 20px; scroll-margin-top: 24px; }
@@ -191,7 +196,7 @@ textarea { font: 13px/1.5 ui-monospace, monospace; resize: vertical; min-height:
 .plate, .how { position: fixed; inset: auto 0 clamp(16px, 4vh, 40px); z-index: 2; margin-inline: auto; width: fit-content; max-width: min(92vw, 640px); text-align: center; }
 .plate { display: grid; gap: 8px; justify-items: center; padding: 14px 22px 18px; background: var(--veil); }
 .plate strong { font: 500 30px/1.15 var(--serif); color: var(--light); }
-.how { color: var(--moon); font-size: 15px; padding: 8px 14px; pointer-events: none; }
+.how { inset: clamp(64px, 11vh, 104px) 0 auto; color: var(--moon); font-size: 15px; padding: 8px 14px; pointer-events: none; }
 
 /* A wall: nothing but the picture, its name and the way to take it along. */
 .wall, .wall body { height: 100%; overflow: hidden; cursor: none; }
@@ -202,10 +207,10 @@ textarea { font: 13px/1.5 ui-monospace, monospace; resize: vertical; min-height:
 .wall .plate.right { inset: auto 4vh 5vh auto; }
 .wall .plate.on { opacity: 1; }
 .wall .plate svg { display: block; width: clamp(84px, 13vh, 290px); fill: var(--moon); }
-.wall .plate path { fill: #000; }
+.wall .plate path { stroke: #000; transform: translateY(0.5px); }
 .wall .plate p { margin: 0; text-shadow: 0 0 1vh #000, 0 0 3vh #000; }
 .wall .plate strong { display: block; font-size: clamp(24px, 4.4vh, 100px); text-wrap: balance; }
-.wall .plate span { display: block; padding-top: 0.8vh; font-size: clamp(14px, 1.9vh, 42px); line-height: 1.4; color: var(--moon); }
+.wall .plate p span { display: block; padding-top: 0.8vh; font-size: clamp(14px, 1.9vh, 42px); line-height: 1.4; color: var(--moon); }
 .wall .formula { padding: 0; margin: 0; font-size: clamp(12px, 1.9vh, 40px); color: var(--dusk); text-shadow: 0 0 1vh #000, 0 0 3vh #000; white-space: nowrap; }
 .wall .formula:empty { display: none; }
 .wall .formula math { display: inline math; }

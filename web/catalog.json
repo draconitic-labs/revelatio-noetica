@@ -2716,7 +2716,7 @@
           "flat": true,
           "hint": "drag the charges",
           "id": "lines",
-          "method": "Lines integrated by 340 Euler steps along Ê; potential exact per pixel.",
+          "method": "Lines integrated by midpoint steps along Ê; potential exact per pixel.",
           "name": "Charges & Field Lines",
           "params": [
             "lines"

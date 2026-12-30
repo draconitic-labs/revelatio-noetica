@@ -10,7 +10,7 @@ Each view shows how it computes the picture, which approximations it makes and w
 
 ## In the browser
 
-Every view runs live at its own address: **[draconitic.com/revelatio](https://draconitic.com/revelatio)**.
+Every view runs live at its own address: **[draconitic.com/revelatio](https://draconitic.com/revelatio)**. You can also [walk through all of them](https://draconitic.com/revelatio/walk), [run them on a wall](https://draconitic.com/revelatio/screen) or [print a poster](https://draconitic.com/revelatio/posters).
 To put one in a page of yours:
 
 ```html
@@ -22,7 +22,7 @@ Settings go in the address, as in `embed/lorenz-attractor?rho=20`. Each view's p
 
 ## Download
 
-**Any computer:** `revelatio-noetica.html` holds the whole atlas in one 2 MB file. Open it in a browser. It works without the internet.
+**Any computer:** [`revelatio-noetica.html`](https://draconitic.com/revelatio/revelatio-noetica.html) holds the whole atlas in one 2 MB file. Open it in a browser. It works without the internet.
 
 Choose a 64-bit archive from [GitHub Releases](https://github.com/draconitic-labs/revelatio-noetica/releases). The binary includes the atlas content and fonts.
 
