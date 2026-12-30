@@ -51,7 +51,8 @@ const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?i
 <script src="/google-analytics.js?v=20260713-site"></script>`;
 
 function page({ path, title, line, body, script, mood = '', head = '', image, room = false }) {
-  const up = '../'.repeat(path.split('/').length - 1) || './';
+  // The front page also answers without its last slash, where a relative link would go astray.
+  const up = path ? '../'.repeat(path.split('/').length - 1) || './' : root;
   const url = `${SITE}/${path}`;
   return `<!doctype html>
 <html lang="en"${mood || room ? ` class="${room ? 'walk' : mood}"` : ''}>
@@ -76,7 +77,7 @@ ${analytics}${path ? '' : '\n<script src="/next-door.js" defer></script>'}
 </head>
 <body${path && !path.includes('/') ? ` data-slug="${path}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">${path && `<a class="home" href="${up}">Revelatio Noetica</a>`}<nav aria-label="Atlas"><a href="${up}#views">Views</a><a href="${up}walk">Walk</a><a href="${up}#paths">Paths</a><a href="${up}#program">Program</a></nav></header>
+<header class="wrap top">${path && `<a class="home" href="${up}">Revelatio Noetica</a>`}<nav aria-label="Atlas"><a href="${up}#views">Views</a><a href="${up}walk">Walk</a><a href="${up}#paths">Paths</a><a href="${up}#program">Keep it</a></nav></header>
 ${body}
 ${room ? '' : `<footer class="foot"><div class="wrap"><a href="/">Draconitic</a><a href="${CODE}">Source, MIT licence</a><span>Pictures and films: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, credit “Revelatio Noetica, draconitic.com/revelatio”</span><a href="mailto:support@draconitic.com">support@draconitic.com</a></div></footer>`}
 </body>
@@ -84,6 +85,7 @@ ${room ? '' : `<footer class="foot"><div class="wrap"><a href="/">Draconitic</a>
 `;
 }
 
+const root = new URL(SITE).pathname + '/';
 const live = (n, up = './') => {
   const poster = media(n.slug, 'webp');
   return `<div class="live" data-chamber="${n.chamber.id}" data-view="${n.id}" data-label="${esc(n.title)}: ${esc(n.line)}"${n.start && ` data-set="${esc(n.start)}"`}>${poster ? `<img src="${up}${poster}" alt="${esc(n.line)}" width="1280" height="720">` : ''}</div>`;
@@ -181,7 +183,7 @@ for (const t of paths) {
 
 const shelves = atlas.shelves.map((s) => `<section class="wrap shelf"><h2>${esc(s.name)}</h2>${s.chambers.map((id) => {
   const c = chambers.get(id);
-  return `<div class="chamber ${mood(c)}" id="${slugify(c.name.replace(/^The /, ''))}"><header><h3>${esc(c.name)}</h3><p>${esc(c.tagline)}</p></header><div class="tiles">${c.views.map((w) => tile(find(id, w.id))).join('')}</div></div>`;
+  return `<div class="chamber ${mood(c)}" id="${slugify(c.name.replace(/^The /, ''))}"><header><h3>${esc(c.name)}</h3><p>${esc(c.tagline)}</p></header><div class="tiles">${c.views.map((w) => tile(find(id, w.id), root)).join('')}</div></div>`;
 }).join('')}</section>`);
 const hero = find('gr.schwarzschild', 'lensing');
 const all = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Revelatio Noetica', url: `${SITE}/`, description: '114 live views of mathematics and physics.', publisher: { '@id': 'https://draconitic.com/#organization' } };
@@ -190,10 +192,10 @@ writeFileSync(join(out, 'index.html'), page({
   line: 'Fourier series, knots, black holes, orbitals, chaos: 114 pictures of mathematics and physics that run in your browser. Drag them, change them, put them on your own page.',
   head: `<script type="application/ld+json">${JSON.stringify(all)}</script>\n`,
   body: `<main id="main">
-<div class="hall ${mood(hero.chamber)}"><div class="words"><h1>Revelatio Noetica</h1><p>114 live pictures of mathematics and physics. Drag them, change them, put them on your own page.</p><form class="find" role="search"><input type="search" name="q" placeholder="Lorenz, eigenvectors, pi…" aria-label="Find a view" autocomplete="off"></form><div class="take"><a class="button" href="./walk">Walk through all of them</a></div></div>${live(hero)}</div>
+<div class="hall ${mood(hero.chamber)}"><div class="words"><h1>Revelatio Noetica</h1><p>114 live pictures of mathematics and physics. Drag them, change them, put them on your own page.</p><form class="find" role="search"><input type="search" name="q" placeholder="Lorenz, eigenvectors, pi…" aria-label="Find a view" autocomplete="off"></form><div class="take"><a class="button" href="${root}walk">Walk through all of them</a></div></div>${live(hero, root)}</div>
 <div id="views"><p class="wrap none" hidden>Nothing by that name.</p>${shelves.join('')}</div>
-<section class="wrap shelf walks" id="paths"><h2>Paths</h2><ul class="paths">${paths.map((t) => `<li><a href="./paths/${t.slug}"><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`).join('')}</ul></section>
-<section class="wrap shelf" id="program"><h2>The program</h2><div class="said"><section><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section></div></section>
+<section class="wrap shelf walks" id="paths"><h2>Paths</h2><ul class="paths">${paths.map((t) => `<li><a href="${root}paths/${t.slug}"><strong>${esc(t.name)}</strong><span>${esc(t.summary)}</span></a></li>`).join('')}</ul></section>
+<section class="wrap shelf" id="program"><h2>Keep it</h2><div class="said"><section><h3>In one file</h3><p>All 114 on a single page, 2 MB. It opens in a browser with no internet, from a folder or a memory stick.</p><div class="take"><a class="button" href="${root}revelatio-noetica.html" download>Save the page</a></div></section><section><h3>As a program</h3><p>All 114 in one window, side by side if you like, with a map of how they connect. Free, and it runs without the internet.</p><div class="take"><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-linux.tar.gz">Linux</a><a class="button" href="${CODE}/releases/download/v${RELEASE}/revelatio-noetica-${RELEASE}-x86_64-windows.zip">Windows</a><a class="button" href="${CODE}">Source</a></div></section></div></section>
 <div class="wrap" data-next-door="revelatio"></div>
 </main>`,
 }));
