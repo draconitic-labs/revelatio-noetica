@@ -190,17 +190,9 @@ impl View {
 
     /// Set a control from a number, whatever its kind. False if there is no such control.
     pub fn set(&mut self, key: &str, value: f64) -> bool {
-        let params = self.engine.modules[self.at.module].params();
-        let Some(current) = params.param(key).map(|p| p.value) else {
-            return false;
-        };
-        let value = match current {
-            PValue::F(_) => PValue::F(value),
-            PValue::I(_) => PValue::I(value.round() as i64),
-            PValue::B(_) => PValue::B(value != 0.0),
-            PValue::C(_) => PValue::C(value.max(0.0) as usize),
-        };
-        params.set(key, value)
+        self.engine.modules[self.at.module]
+            .params()
+            .set_number(key, value)
     }
 
     /// Run a slider back and forth across its range, or stop it.
