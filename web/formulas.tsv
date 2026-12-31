@@ -83,7 +83,7 @@ statmech.ensemble	perc	p_c \approx 0.5927
 statmech.ensemble	life	
 number.rotunda	ulam	
 number.rotunda	cardioid	i \mapsto k\,i \bmod N
-number.rotunda	zeta	S_N(t) = \sum_{n=1}^{N} n^{-\frac12 - it}
+number.rotunda	zeta	\zeta(\tfrac12 + it) = \lim_{N\to\infty} \left( \sum_{n=1}^{N} n^{-\frac12 - it} - \frac{N^{\frac12 - it}}{\frac12 - it} \right)
 number.rotunda	staircase	\pi(x) \sim \frac{x}{\ln x}
 number.rotunda	phyllo	r_n = c\sqrt n, \qquad \theta_n = n\,\alpha, \qquad \alpha = 180^\circ(3 - \sqrt5) \approx 137.508^\circ
 number.rotunda	collatz	n \mapsto \begin{cases} n/2 & n \text{ even} \\ 3n + 1 & n \text{ odd} \end{cases}

@@ -368,8 +368,8 @@ ViewGuide {
 ViewGuide {
     module: "number.rotunda",
     view: "zeta",
-    read: "The coloured polyline joins successive partial sums of Σ n^(−½−it), n up to 700, recentred on its centroid, with t = start + 2 × time. The gold dot is the complex origin, the white dot the 700th sum, and a faint line joins them.",
-    try_this: "Set \"Critical-line start t\" to 14.13 and scrub time to 0: this is ζ's first zero, yet the white dot stays well away from gold, because the series does not converge here.",
+    read: "A point climbs the critical line ½ + it, four units a second. The gold dots on it are zeros of ζ. The green curve is where ζ sends the point: at every gold dot it runs through the origin. The blue path adds the terms n^(−½−it) one by one, and ends up circling ζ(½ + it).",
+    try_this: "Drag time until the white point sits on a gold dot: the curve is at the origin, and the blue path circles the point it set out from.",
     params: &["zeta_t"],
 },
 ViewGuide {
